@@ -1,4 +1,4 @@
-const CACHE_NAME = "runnercat-v14";
+const CACHE_NAME = "runnercat-v15";
 const ASSETS = [
   "./",
   "./index.html",

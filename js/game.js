@@ -5222,7 +5222,7 @@
         ctx.fillText("Colaboradores:", 44, 166);
         ctx.fillStyle = "#ffffff";
         ctx.font = '700 12px "Courier New", monospace';
-        ctx.fillText("Fernando Padilla · Yael Zuñiga · Wini", 158, 166);
+        ctx.fillText("Fernando Padilla · Yael Zuñiga", 158, 166);
 
         ctx.fillStyle = "#ffd32a";
         ctx.font = '900 11px "Courier New", monospace';
