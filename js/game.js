@@ -1238,7 +1238,8 @@
         cat.ducking = false;
         cat.onGround = false;
 
-        let targetVy = 0;
+        const isGestureCtrl = RC.Storage && RC.Storage.getControlMode() === "gestures";
+        let targetVy = isGestureCtrl ? 145 : 0;
         if (this.keys.upHeld) targetVy = -310;
         else if (this.keys.duckHeld) targetVy = 310;
 
@@ -1904,20 +1905,79 @@
           extraSpeed: 0
         };
       } else if (type === "skyBlock") {
-        // Floating sky blocks at varied altitudes for Mini-Plane weaving
-        const lane = Math.floor(Math.random() * 3); // 0=top, 1=mid, 2=low
-        const blockH = 58;
-        const blockY = lane === 0 ? 28 : lane === 1 ? 124 : GROUND_Y - blockH - 6;
+        // Floating hot-air balloons at varied altitudes for Mini-Plane weaving
+        const balloonY = 26 + Math.random() * (GROUND_Y - 88);
         obs = {
           type,
           sprite: "skyBlock",
           x,
-          y: blockY,
+          y: balloonY,
+          baseY: balloonY,
+          bobAmp: 5,
           w: 42,
-          h: blockH,
+          h: 54,
           scratchable: false,
           shootable: false,
-          extraSpeed: 0
+          extraSpeed: 0,
+          bobPhase: Math.random() * Math.PI * 2
+        };
+      } else if (type === "enemyPlaneSlow") {
+        // Slow cargo biplane: varied height & speed, crash hazard only
+        const py = 32 + Math.random() * (GROUND_Y - 72);
+        obs = {
+          type,
+          sprite: "enemyPlaneSlow1",
+          animFrames: ["enemyPlaneSlow1", "enemyPlaneSlow2"],
+          x,
+          y: py,
+          baseY: py,
+          bobAmp: 6,
+          w: 48,
+          h: 27,
+          scratchable: true,
+          shootable: true,
+          points: 50,
+          extraSpeed: 35 + Math.random() * 45,
+          bobPhase: Math.random() * Math.PI * 2
+        };
+      } else if (type === "enemyPlaneMed") {
+        // Medium bomber plane: varied upper-mid height & speed, drops bombs downward
+        const py = 26 + Math.random() * 140;
+        obs = {
+          type,
+          sprite: "enemyPlaneMed1",
+          animFrames: ["enemyPlaneMed1", "enemyPlaneMed2"],
+          x,
+          y: py,
+          baseY: py,
+          bobAmp: 5,
+          w: 54,
+          h: 30,
+          scratchable: true,
+          shootable: true,
+          canDropBomb: true,
+          shootTimer: 0.45 + Math.random() * 0.55,
+          points: 75,
+          extraSpeed: 120 + Math.random() * 75,
+          bobPhase: Math.random() * Math.PI * 2
+        };
+      } else if (type === "enemyPlaneFast") {
+        // Fast supersonic fighter: varied height & high speed, fires aimed missiles in any direction
+        const py = 28 + Math.random() * (GROUND_Y - 64);
+        obs = {
+          type,
+          sprite: "enemyPlaneFast1",
+          animFrames: ["enemyPlaneFast1", "enemyPlaneFast2"],
+          x,
+          y: py,
+          w: 54,
+          h: 24,
+          scratchable: true,
+          shootable: true,
+          canAimMissile: true,
+          shootTimer: 0.35 + Math.random() * 0.45,
+          points: 90,
+          extraSpeed: 235 + Math.random() * 95
         };
       } else if (type === "bird" || type === "drone") {
         const isDrone = type === "drone";
@@ -2188,8 +2248,8 @@
           x,
           y: wy,
           baseY: wy,
-          w: 42,
-          h: 24,
+          w: 48,
+          h: 42,
           scratchable: false,
           shootable: false,
           isZoneHazard: "whirlpool",
@@ -2859,8 +2919,41 @@
 
       for (let i = this.spookyShots.length - 1; i >= 0; i--) {
         const s = this.spookyShots[i];
+        // Bones only appear during the Giant Skeleton boss fight
+        if (s.sprite === "bone" && this.level.mode !== "batBoss") {
+          this.spookyShots.splice(i, 1);
+          continue;
+        }
         s.x += s.vx * worldDt;
         s.y += s.vy * worldDt;
+
+        // Crow eggs hatch into jumping mini crows when hitting the ground!
+        if (s.fromCrowEgg && s.y + s.h >= GROUND_Y) {
+          this.spawnBurst(s.x + 12, GROUND_Y - 4, "#dfe4ea", 6);
+          this.spawnBurst(s.x + 12, GROUND_Y - 6, "#2f3640", 6);
+          this.addFloatingText("🪶 ¡CRAC!", s.x, GROUND_Y - 30, "#ffd32a", 11);
+          if (RC.Storage) RC.Storage.discoverEntry("miniCrow");
+          this.obstacles.push({
+            type: "miniCrow",
+            sprite: "miniCrow1",
+            animFrames: ["miniCrow1", "miniCrow2"],
+            animTimer: 0,
+            x: Math.floor(Math.max(40, s.x)),
+            y: GROUND_Y - 21,
+            w: 27,
+            h: 21,
+            vy: -230,
+            extraSpeed: 90,
+            canHop: true,
+            multiHop: true,
+            hopVel: -385,
+            hopCooldown: 0.45,
+            scratchable: true,
+            points: 45
+          });
+          this.spookyShots.splice(i, 1);
+          continue;
+        }
 
         if (s.x + s.w < -40 || s.y > GROUND_Y + 20 || s.y + s.h < -30) {
           this.spookyShots.splice(i, 1);
@@ -3123,8 +3216,13 @@
       const catBox = this.getCatHitbox();
       for (let i = this.alienShots.length - 1; i >= 0; i--) {
         const s = this.alienShots[i];
+        if (s.gravity) s.vy = (s.vy || 0) + s.gravity * worldDt;
         s.x += s.vx * worldDt;
-        if (s.x < -30) {
+        s.y += (s.vy || 0) * worldDt;
+        if (s.isEnemyMissile && Math.random() < 0.65) {
+          this.spawnParticle(s.x + s.w / 2, s.y + s.h / 2, -s.vx * 0.2, -s.vy * 0.2, "#ff9f43", 3, 0.14);
+        }
+        if (s.x < -40 || s.x > WIDTH + 40 || s.y < -40 || s.y > GROUND_Y + 12) {
           this.alienShots.splice(i, 1);
           continue;
         }
@@ -3472,7 +3570,50 @@
           }
         }
 
-        if ((obs.canDrop || obs.canVomit || obs.canEgg || obs.canSnowball || obs.canWaterJet || obs.canCoconut) && obs.x < WIDTH - 30 && obs.x > this.cat.x + 30) {
+        if (obs.canDropBomb && obs.x < WIDTH - 20 && obs.x > this.cat.x + 60) {
+          obs.shootTimer -= worldDt;
+          if (obs.shootTimer <= 0) {
+            obs.shootTimer = 0.75 + Math.random() * 0.55;
+            RC.Audio.eggDrop();
+            this.alienShots.push({
+              isBomb: true,
+              x: obs.x + 18,
+              y: obs.y + obs.h,
+              w: 24,
+              h: 24,
+              vx: -this.speed * 0.35,
+              vy: 120,
+              gravity: 340
+            });
+          }
+        }
+
+        if (obs.canAimMissile && obs.x < WIDTH - 20 && obs.x > this.cat.x + 80) {
+          obs.shootTimer -= worldDt;
+          if (obs.shootTimer <= 0) {
+            obs.shootTimer = 0.7 + Math.random() * 0.55;
+            RC.Audio.shoot();
+            const sx = obs.x + 6;
+            const sy = obs.y + Math.floor(obs.h * 0.5);
+            const tx = this.cat.x + this.cat.w * 0.5;
+            const ty = this.cat.y + this.cat.h * 0.5;
+            const dx = tx - sx;
+            const dy = ty - sy;
+            const dist = Math.max(1, Math.hypot(dx, dy));
+            const spd = 470;
+            this.alienShots.push({
+              isEnemyMissile: true,
+              x: sx,
+              y: sy,
+              w: 14,
+              h: 10,
+              vx: (dx / dist) * spd,
+              vy: (dy / dist) * spd
+            });
+          }
+        }
+
+        if ((obs.canDrop || obs.canVomit || obs.canEgg || obs.canSnowball || obs.canWaterJet || obs.canCoconut) && obs.x < WIDTH - 30 && obs.x > this.cat.x + (obs.type === "crow" ? 150 : 30)) {
           obs.shootTimer -= worldDt;
           if (obs.shootTimer <= 0) {
             obs.shootTimer = 1.1 + Math.random() * 0.85;
@@ -3517,14 +3658,16 @@
                 vy: obs.swoop ? 120 : 10
               });
             } else {
+              const isCrowEgg = obs.type === "crow";
               this.spookyShots.push({
                 sprite: obs.canEgg ? "egg" : "vomitGlob",
+                fromCrowEgg: isCrowEgg,
                 x: obs.x + 6,
                 y: obs.y + obs.h,
                 w: 24,
                 h: 20,
-                vx: -this.speed * 0.35,
-                vy: 190
+                vx: isCrowEgg ? -this.speed * 0.22 : -this.speed * 0.35,
+                vy: isCrowEgg ? 230 : 190
               });
             }
           }
@@ -4193,12 +4336,31 @@
         }
       });
 
-      // Alien & Spooky Shots
+      // Alien, Enemy Plane & Spooky Shots
       this.alienShots.forEach((s) => {
-        ctx.fillStyle = "#ff4757";
-        ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.w, s.h);
-        ctx.fillStyle = "#ffd32a";
-        ctx.fillRect(Math.floor(s.x + 2), Math.floor(s.y + 1), s.w - 6, s.h - 2);
+        if (s.isBomb) {
+          const spr = RC.Sprites.getWorldSprite("planeBomb", 3);
+          if (spr) ctx.drawImage(spr, Math.floor(s.x), Math.floor(s.y));
+        } else if (s.isEnemyMissile) {
+          const cx = s.x + s.w / 2;
+          const cy = s.y + s.h / 2;
+          const ang = Math.atan2(s.vy || 0, s.vx || -1);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(ang);
+          ctx.fillStyle = "#ff4757";
+          ctx.fillRect(-8, -4, 16, 8);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(3, -3, 5, 6);
+          ctx.fillStyle = "#ffd32a";
+          ctx.fillRect(-11, -3, 4, 6);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = "#ff4757";
+          ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.w, s.h);
+          ctx.fillStyle = "#ffd32a";
+          ctx.fillRect(Math.floor(s.x + 2), Math.floor(s.y + 1), s.w - 6, s.h - 2);
+        }
       });
       this.spookyShots.forEach((s) => {
         const spr = RC.Sprites.getWorldSprite(s.sprite, 3);
@@ -4260,12 +4422,25 @@
           ctx.fill();
           ctx.restore();
         } else if (obs.isZoneHazard === "whirlpool") {
+          const wcx = ox + obs.w / 2;
+          const wcy = oy + obs.h / 2;
           ctx.save();
-          ctx.strokeStyle = "rgba(72, 219, 251, 0.35)";
+          ctx.strokeStyle = "rgba(72, 219, 251, 0.28)";
+          ctx.setLineDash([6, 6]);
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(ox + obs.w / 2, oy + obs.h / 2, obs.suctionRadius, 0, Math.PI * 2);
+          ctx.arc(wcx, wcy, obs.suctionRadius, 0, Math.PI * 2);
           ctx.stroke();
+          ctx.setLineDash([]);
+          // Animated swirling vortex rings
+          const spin = this.time * 6.5;
+          [14, 24, 34].forEach((r, idx) => {
+            ctx.strokeStyle = idx === 0 ? "rgba(255, 255, 255, 0.72)" : "rgba(72, 219, 251, 0.58)";
+            ctx.lineWidth = idx === 0 ? 2.5 : 2;
+            ctx.beginPath();
+            ctx.arc(wcx, wcy, r, spin + idx * 1.4, spin + idx * 1.4 + Math.PI * 1.25);
+            ctx.stroke();
+          });
           ctx.restore();
         }
 

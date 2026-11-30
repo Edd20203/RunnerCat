@@ -580,17 +580,34 @@
       ]
     },
     skyBlock: {
-      palette: { D: "#1e272e", M: "#576574", L: "#c8d6e5", Y: "#ff9f43" },
+      palette: {
+        D: "#2c2240",
+        R: "#ff4757",
+        Y: "#ffd32a",
+        O: "#ff9f43",
+        W: "#ffffff",
+        B: "#8c5327",
+        C: "#c47d43"
+      },
       matrix: [
-        "DDDDDDDDDDDD",
-        "DLLLLLLLLLLD",
-        "DLMMMMMMMMMD",
-        "DLMYYMMYYMMD",
-        "DLMMMMMMMMMD",
-        "DLMYYMMYYMMD",
-        "DLMMMMMMMMMD",
-        "DLMMMMMMMMMD",
-        "DDDDDDDDDDDD"
+        "....DDDDDD....",
+        "..DDRYYYYRDD..",
+        ".DRYWOYYOWYRD.",
+        "DRYWWYOOYWYYRD",
+        "DRYWWYOOYWYYRD",
+        "DRYWOYOOYOWYRD",
+        "DRYYWYOOYWYYRD",
+        ".DRYWYOOYWYRD.",
+        ".DRYYYYYYYYRD.",
+        "..DRROYYORRD..",
+        "...DRROORRD...",
+        "....DDDDDD....",
+        ".....D..D.....",
+        ".....DYYD.....",
+        "....DBCCBD....",
+        "....DBBBBD....",
+        "....DBCCBD....",
+        ".....DDDD....."
       ]
     },
     skyDrop: {
@@ -879,6 +896,103 @@
         "......DD....DD......"
       ]
     },
+    enemyPlaneSlow1: {
+      palette: { D: "#1e272e", G: "#2ed573", M: "#1e824c", W: "#ffffff", C: "#48dbfb", Y: "#ffd32a" },
+      matrix: [
+        ".....DDDDDD...DD",
+        "....DGGGGGGD.DGD",
+        ".DDDDGGGGGGDDDGD",
+        "WDDCCGGGGGGGGGGD",
+        ".DDDDGGGGGGWWGGD",
+        "W...DMMMMMMMMMMD",
+        ".....DDDDDDDDDD.",
+        "......D......D..",
+        ".....DD......DD."
+      ]
+    },
+    enemyPlaneSlow2: {
+      palette: { D: "#1e272e", G: "#2ed573", M: "#1e824c", W: "#ffffff", C: "#48dbfb", Y: "#ffd32a" },
+      matrix: [
+        ".....DDDDDD...DD",
+        "....DGGGGGGD.DGD",
+        "WDDDDGGGGGGDDDGD",
+        ".DDCCGGGGGGGGGGD",
+        "WDDDDGGGGGGWWGGD",
+        "....DMMMMMMMMMMD",
+        ".....DDDDDDDDDD.",
+        "......D......D..",
+        ".....DD......DD."
+      ]
+    },
+    enemyPlaneMed1: {
+      palette: { D: "#1e272e", O: "#ff9f43", L: "#ffeaa7", S: "#576574", C: "#48dbfb", R: "#ff4757" },
+      matrix: [
+        ".......DDDDD....DD",
+        ".....DDOOOOOOD.DOD",
+        "..DDDDCCCCCCODDDO.",
+        ".DOOOOCCCCCODDDDD.",
+        "DOOOOOOOOOOOOOOORD",
+        "DSSSSSSSSSSSSSSSRD",
+        ".DDDDSSDDDDSSSSDD.",
+        "....D..D..D..D....",
+        "...DRRRD..DDDD....",
+        "....DDD..........."
+      ]
+    },
+    enemyPlaneMed2: {
+      palette: { D: "#1e272e", O: "#ff9f43", L: "#ffeaa7", S: "#576574", C: "#48dbfb", R: "#ff4757", Y: "#ffd32a" },
+      matrix: [
+        ".......DDDDD....DD",
+        ".....DDOOOOOOD.DOD",
+        ".DDDDDCCCCCCODDDO.",
+        ".DOOOOCCCCCODDDDD.",
+        "DOOOOOOOOOOOOOOOYD",
+        "DSSSSSSSSSSSSSSSYD",
+        ".DDDDSSDDDDSSSSDD.",
+        "....D..D..D..D....",
+        "...DRRRD..DDDD....",
+        "....DDD..........."
+      ]
+    },
+    enemyPlaneFast1: {
+      palette: { D: "#1e272e", R: "#ff4757", P: "#5f27cd", C: "#48dbfb", Y: "#ffd32a", O: "#ff9f43" },
+      matrix: [
+        "..........DDD...DD",
+        "......DDDPRRRD.DRD",
+        "...DDCCCRRRRRRDPRD",
+        "DDRRRRRRRRRRRRRRYY",
+        ".DDRPPPPPPPPPPPPOO",
+        "....DDDDDRRRRRD...",
+        "........DRRRRD....",
+        ".........DDDD....."
+      ]
+    },
+    enemyPlaneFast2: {
+      palette: { D: "#1e272e", R: "#ff4757", P: "#5f27cd", C: "#48dbfb", Y: "#ffd32a", O: "#ff9f43" },
+      matrix: [
+        "..........DDD...DD",
+        "......DDDPRRRD.DRD",
+        "...DDCCCRRRRRRDPRD",
+        "DDRRRRRRRRRRRRRROO",
+        ".DDRPPPPPPPPPPPPYY",
+        "....DDDDDRRRRRD...",
+        "........DRRRRD....",
+        ".........DDDD....."
+      ]
+    },
+    planeBomb: {
+      palette: { D: "#1e272e", M: "#576574", R: "#ff4757", Y: "#ffd32a" },
+      matrix: [
+        "..DDDD..",
+        ".DMMMMD.",
+        "DMMMMMMD",
+        "DMDDDDMD",
+        "DRRRRRRD",
+        ".DRYYRD.",
+        "..DRRD..",
+        "...DD..."
+      ]
+    },
     alienWalker1: {
       palette: { D: "#0e2918", G: "#2ed573", L: "#7bed9f", E: "#ff4757", P: "#a55eea" },
       matrix: [
@@ -1165,6 +1279,30 @@
         ".......DD..."
       ]
     },
+    miniCrow1: {
+      palette: { D: "#0c0d14", B: "#2f3640", L: "#57606f", Y: "#ffa502", E: "#ff4757" },
+      matrix: [
+        "...DDD...",
+        "..DBBBD..",
+        "YYDBEBD..",
+        "..DBBBBD.",
+        "..DDBLLD.",
+        "...DDDD..",
+        "...Y..Y.."
+      ]
+    },
+    miniCrow2: {
+      palette: { D: "#0c0d14", B: "#2f3640", L: "#57606f", Y: "#ffa502", E: "#ff4757" },
+      matrix: [
+        "...DDD...",
+        "..DBBBD..",
+        "YYDBEBD..",
+        ".DDBBBBD.",
+        ".DLLBBLD.",
+        "...DDDD..",
+        "..Y....Y."
+      ]
+    },
     bone: {
       palette: { D: "#2f3640", W: "#ffffff", S: "#dfe4ea" },
       matrix: [
@@ -1266,29 +1404,41 @@
       ]
     },
     whirlpool1: {
-      palette: { D: "#071e3d", B: "#0984e3", C: "#48dbfb", W: "#dff9fb" },
+      palette: { D: "#071e3d", B: "#0984e3", C: "#48dbfb", W: "#ffffff" },
       matrix: [
-        "..DDDDDDDDDD..",
-        ".DCCCCCCCCCCD.",
-        "DCWWWWWWWWWCCD",
-        "DCWBBBBBBBBWCD",
-        ".DCWBBWWBBWCD.",
-        "..DCWBWWBWCD..",
-        "...DCBBBBCD...",
-        "....DDDDDD...."
+        "..DDDDDDDDDDDD..",
+        ".DCWWWWWWWWWWCD.",
+        "DCWWBBBBBBBBWWCD",
+        "DCWBCCCCCCCCBWCD",
+        ".DCWBCWWWWCBWCD.",
+        "..DCWBWBBWBWCD..",
+        "..DCWBWDDWBWCD..",
+        "...DCWWBBWWCD...",
+        "....DCBBBBCD....",
+        "....DCWWWWCD....",
+        ".....DCBBCD.....",
+        "......DCCD......",
+        "......DBBD......",
+        ".......DD......."
       ]
     },
     whirlpool2: {
-      palette: { D: "#071e3d", B: "#0984e3", C: "#48dbfb", W: "#dff9fb" },
+      palette: { D: "#071e3d", B: "#0984e3", C: "#48dbfb", W: "#ffffff" },
       matrix: [
-        "..DDDDDDDDDD..",
-        ".DBBBBBBBBBBD.",
-        "DBCCCCCCCCCCBD",
-        "DBCWWWWWWWWCBD",
-        ".DBCWBBBBWCBD.",
-        "..DBCBBBBWBD..",
-        "...DBCCCCBD...",
-        "....DDDDDD...."
+        "..DDDDDDDDDDDD..",
+        ".DBCCCCCCCCCCBD.",
+        "DBCCWWWWWWWWCCBD",
+        "DBCWWBBBBBBWWCBD",
+        ".DBCWBCCCCBWCBD.",
+        "..DBCWBBBBWCBD..",
+        "..DBCWDDDDWCBD..",
+        "...DBCWWWWCBD...",
+        "....DBCCCCBD....",
+        "....DBBBBBBD....",
+        ".....DBWWBD.....",
+        "......DBBD......",
+        "......DCCD......",
+        ".......DD......."
       ]
     },
     tornado1: {

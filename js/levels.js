@@ -836,7 +836,7 @@
       dayNightCycleDist: 260,
       bgStyle: "neon",
       previewGradient: "linear-gradient(90deg, #48dbfb 0%, #5f27cd 55%, #ff6b81 100%)",
-      description: "Pilota el mini-avión: esquiva bloques arriba/abajo y dispara (X / ESPACIO) a las aves.",
+      description: "Pilota el mini-avión: esquiva globos aerostáticos y derriba aves y avionetas.",
       day: {
         skyTop: "#3c8ce7",
         skyBottom: "#9bd7ff",
@@ -860,9 +860,11 @@
         sunMoon: "#f5f6fa"
       },
       obstacles: [
-        { type: "skyBlock", weight: 32 },
-        { type: "bird", weight: 38 },
-        { type: "drone", weight: 30 }
+        { type: "skyBlock", weight: 28 },
+        { type: "bird", weight: 24 },
+        { type: "drone", weight: 20 },
+        { type: "enemyPlaneSlow", weight: 18 },
+        { type: "enemyPlaneMed", weight: 10 }
       ]
     },
     {
@@ -880,7 +882,7 @@
       dayNightCycleDist: 240,
       bgStyle: "neon",
       previewGradient: "linear-gradient(90deg, #ff9f43 0%, #ee5253 55%, #341f97 100%)",
-      description: "Cielos turbulentos con más drones y bloques flotantes a gran velocidad.",
+      description: "Cielos turbulentos con globos aerostáticos, bombarderos y veloces cazas.",
       day: {
         skyTop: "#ff9f43",
         skyBottom: "#ffcccc",
@@ -904,9 +906,12 @@
         sunMoon: "#ffd32a"
       },
       obstacles: [
-        { type: "skyBlock", weight: 34 },
-        { type: "bird", weight: 30 },
-        { type: "drone", weight: 36 }
+        { type: "skyBlock", weight: 26 },
+        { type: "bird", weight: 18 },
+        { type: "drone", weight: 20 },
+        { type: "enemyPlaneSlow", weight: 14 },
+        { type: "enemyPlaneMed", weight: 12 },
+        { type: "enemyPlaneFast", weight: 10 }
       ]
     },
     {
@@ -924,7 +929,7 @@
       dayNightCycleDist: 220,
       bgStyle: "neon",
       previewGradient: "linear-gradient(90deg, #00d2d3 0%, #54a0ff 50%, #5f27cd 100%)",
-      description: "Vuelo supersónico: oleadas intensas de drones, aves y muros aéreos.",
+      description: "Vuelo supersónico: cazas con misiles, bombarderos y globos aerostáticos.",
       day: {
         skyTop: "#1e3799",
         skyBottom: "#70a1ff",
@@ -948,9 +953,12 @@
         sunMoon: "#48dbfb"
       },
       obstacles: [
-        { type: "skyBlock", weight: 34 },
-        { type: "bird", weight: 26 },
-        { type: "drone", weight: 40 }
+        { type: "skyBlock", weight: 24 },
+        { type: "bird", weight: 14 },
+        { type: "drone", weight: 20 },
+        { type: "enemyPlaneSlow", weight: 14 },
+        { type: "enemyPlaneMed", weight: 14 },
+        { type: "enemyPlaneFast", weight: 14 }
       ]
     },
     {
@@ -968,7 +976,7 @@
       dayNightCycleDist: 200,
       bgStyle: "neon",
       previewGradient: "linear-gradient(90deg, #222f3e 0%, #00d2d3 50%, #ff4757 100%)",
-      description: "Antesala del cielo: tornados implacables y escuadrones de drones.",
+      description: "Antesala del cielo: globos, tornados y escuadrones de aviones con bombas y misiles.",
       day: {
         skyTop: "#130f40",
         skyBottom: "#5352ed",
@@ -992,9 +1000,12 @@
         sunMoon: "#48dbfb"
       },
       obstacles: [
-        { type: "skyBlock", weight: 32 },
-        { type: "bird", weight: 24 },
-        { type: "drone", weight: 44 }
+        { type: "skyBlock", weight: 24 },
+        { type: "bird", weight: 12 },
+        { type: "drone", weight: 20 },
+        { type: "enemyPlaneSlow", weight: 12 },
+        { type: "enemyPlaneMed", weight: 16 },
+        { type: "enemyPlaneFast", weight: 16 }
       ]
     },
     {
@@ -2165,9 +2176,12 @@
         sunMoon: "#48dbfb"
       },
       obstacles: [
-        { type: "skyBlock", weight: 34 },
-        { type: "bird", weight: 30 },
-        { type: "drone", weight: 36 }
+        { type: "skyBlock", weight: 26 },
+        { type: "bird", weight: 14 },
+        { type: "drone", weight: 20 },
+        { type: "enemyPlaneSlow", weight: 14 },
+        { type: "enemyPlaneMed", weight: 14 },
+        { type: "enemyPlaneFast", weight: 12 }
       ]
     },
     {
@@ -2531,7 +2545,11 @@
     { id: "miniSkeleton", name: "Mini Esqueleto", sprite: "miniSkeleton1", category: "enemy", destructible: true, zone: "Transilvania", desc: "Patrulla los cementerios de noche." },
     { id: "spider", name: "Araña Colgante", sprite: "spider1", category: "enemy", destructible: true, zone: "Transilvania", desc: "Baja del techo y deja caer gotas." },
     { id: "zombie", name: "Zombi", sprite: "zombie1", category: "enemy", destructible: true, zone: "Transilvania", desc: "Camina lento pero escupe ácido verde." },
-    { id: "crow", name: "Cuervo", sprite: "crow1", category: "enemy", destructible: true, zone: "Transilvania", desc: "Vuela y suelta huevos desde arriba." },
+    { id: "crow", name: "Cuervo", sprite: "crow1", category: "enemy", destructible: true, zone: "Transilvania", desc: "Vuela y suelta huevos que eclosionan al caer." },
+    { id: "miniCrow", name: "Cuervito Saltarín", sprite: "miniCrow1", category: "enemy", destructible: true, zone: "Transilvania", desc: "Sale de los huevos de cuervo al caer al suelo y ataca saltando." },
+    { id: "enemyPlaneSlow", name: "Avioneta Verde", sprite: "enemyPlaneSlow1", category: "enemy", destructible: true, zone: "Avión", desc: "Avión lento que cruza a distintas alturas intentando chocarte." },
+    { id: "enemyPlaneMed", name: "Bombardero Naranja", sprite: "enemyPlaneMed1", category: "enemy", destructible: true, zone: "Avión", desc: "Vuela a velocidad media soltando bombas desde arriba." },
+    { id: "enemyPlaneFast", name: "Caza Supersónico", sprite: "enemyPlaneFast1", category: "enemy", destructible: true, zone: "Avión", desc: "Pasa a toda velocidad y dispara misiles teledirigidos hacia ti." },
     { id: "alienWalker", name: "Alien Caminante", sprite: "alienWalker1", category: "enemy", destructible: true, zone: "Espacio", desc: "Camina en la luna y dispara láser." },
     { id: "alienFloater", name: "Alien Flotador", sprite: "alienFloater1", category: "enemy", destructible: true, zone: "Espacio", desc: "Flota en el espacio y dispara plasma." },
     { id: "polarBear", name: "Oso Polar", sprite: "polarBear1", category: "enemy", destructible: true, zone: "Nieve", desc: "Salta al acercarse y lanza bolas de nieve." },
@@ -2552,7 +2570,7 @@
     { id: "seaWall", name: "Muro Submarino", sprite: "seaWall", category: "obstacle", destructible: true, zone: "Mar", desc: "Destrúyelo con X para abrir paso." },
     { id: "seaweed", name: "Algas Densas", sprite: "seaweed", category: "obstacle", destructible: true, zone: "Mar", desc: "Bloquean toda la pantalla: córtalas con X." },
     { id: "proxMine", name: "Bomba Proximidad", sprite: "proxMine", category: "obstacle", destructible: true, zone: "Mar", desc: "Explota si nadas cerca; araña con X para lanzarla." },
-    { id: "skyBlock", name: "Bloque Aéreo", sprite: "skyBlock", category: "obstacle", destructible: false, zone: "Avión", desc: "Indestructible: esquívalo subiendo o bajando." },
+    { id: "skyBlock", name: "Globo Aerostático", sprite: "skyBlock", category: "obstacle", destructible: false, zone: "Avión", desc: "Flota a distintas alturas y es indestructible: esquívalo subiendo o bajando." },
     { id: "tombstone", name: "Lápida", sprite: "tombstone", category: "obstacle", destructible: false, zone: "Transilvania", desc: "Piedra sólida del cementerio." },
     { id: "spaceRock", name: "Roca Lunar", sprite: "spaceRock", category: "obstacle", destructible: false, zone: "Espacio", desc: "Cristal espacial indestructible." },
     { id: "iceBlock", name: "Bloque de Hielo", sprite: "iceBlock", category: "obstacle", destructible: true, zone: "Nieve", desc: "Rómpelo con X o con el Impulso de Nieve." },
@@ -2673,8 +2691,8 @@
     sky: {
       title: "Tutorial Zona 3: Mini-Avión",
       steps: [
-        { label: "1/3 ENEMIGOS", text: "Aves y drones atacan en el cielo. ¡Dispara con X o ESPACIO!", sprites: ["bird1", "drone1"] },
-        { label: "2/3 INDESTRUCTIBLES", text: "Los bloques aéreos y los tornados NO se destruyen: esquívalos.", sprites: ["skyBlock", "tornado1"] },
+        { label: "1/3 ENEMIGOS", text: "Aves, drones y 3 aviones enemigos (avioneta, bombardero con bombas y caza con misiles).", sprites: ["enemyPlaneSlow1", "enemyPlaneMed1", "enemyPlaneFast1"] },
+        { label: "2/3 INDESTRUCTIBLES", text: "Los globos aerostáticos y los tornados NO se destruyen: esquívalos.", sprites: ["skyBlock", "tornado1"] },
         { label: "3/3 BONUS", text: "Recoge peces y misiles en la batalla contra el Avión Basurero.", sprites: ["fish", "missilePickup", "milk"] }
       ]
     },
