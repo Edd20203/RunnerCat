@@ -1,4 +1,4 @@
-const CACHE_NAME = "runnercat-v8";
+const CACHE_NAME = "runnercat-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -40,7 +40,7 @@ self.addEventListener("fetch", (event) => {
     fetch(event.request)
       .then((res) => {
         const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => { });
         return res;
       })
       .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))

@@ -321,8 +321,8 @@
           active: true,
           hp: maxHp,
           maxHp,
-          x: WIDTH - 148,
-          y: 110,
+          x: WIDTH - 195,
+          y: 100,
           w: 96,
           h: 72,
           dir: 1,
@@ -676,6 +676,7 @@
     pressClaw() {
       if (this.mode !== "playing") return;
       const lvlMode = this.level.mode || "runner";
+      const cat = this.cat;
 
       if (this.isPlaneMode(lvlMode)) {
         this.firePlaneBullet();
@@ -715,7 +716,6 @@
         return;
       }
 
-      const cat = this.cat;
       if (cat.clawCooldown > 0) return;
 
       cat.clawTimer = CLAW_DURATION;
@@ -852,27 +852,34 @@
 
     // ---- Main Loop ----
     loop(now) {
-      const rawDt = Math.min(0.05, Math.max(0, (now - this.lastFrame) / 1000));
-      this.lastFrame = now;
+      try {
+        const rawDt = Math.min(0.05, Math.max(0, (now - this.lastFrame) / 1000));
+        this.lastFrame = now;
 
-      if (this.mode === "menu") {
-        this.updateMenuPreview(rawDt);
-      } else if (this.mode === "playing") {
-        this.updatePlaying(rawDt);
-      } else if (this.mode === "hazardEvent") {
-        this.updateHazardEvent(rawDt);
-      } else if (this.mode === "intro") {
-        this.updateIntro(rawDt);
-      } else if (this.mode === "zoneDemo") {
-        this.time += rawDt;
-      } else if (this.mode === "ending" || this.mode === "secretEnding") {
-        this.updateEnding(rawDt);
-      } else if (this.mode === "victory" || this.mode === "gameover") {
-        this.updateParticlesOnly(rawDt);
+        if (this.mode === "menu") {
+          this.updateMenuPreview(rawDt);
+        } else if (this.mode === "playing") {
+          this.updatePlaying(rawDt);
+        } else if (this.mode === "hazardEvent") {
+          this.updateHazardEvent(rawDt);
+        } else if (this.mode === "intro") {
+          this.updateIntro(rawDt);
+        } else if (this.mode === "zoneDemo") {
+          this.time += rawDt;
+        } else if (this.mode === "ending" || this.mode === "secretEnding") {
+          this.updateEnding(rawDt);
+        } else if (this.mode === "victory" || this.mode === "gameover") {
+          this.updateParticlesOnly(rawDt);
+        }
+
+        this.render();
+      } catch (err) {
+        if (typeof console !== "undefined" && console.error) {
+          console.error("RunnerCat loop error:", err);
+        }
+      } finally {
+        requestAnimationFrame(this.loop);
       }
-
-      this.render();
-      requestAnimationFrame(this.loop);
     }
 
     updateMenuPreview(dt) {
@@ -3529,27 +3536,6 @@
         }
 
         // Proximity Mine logic (Levels 6 & 7)
-        if (obs.isZoneHazard === "abductor") {
-          ctx.save();
-          ctx.fillStyle = `rgba(72, 219, 251, ${0.2 + 0.1 * Math.sin(this.time * 12)})`;
-          ctx.beginPath();
-          ctx.moveTo(ox + 12, oy + obs.h);
-          ctx.lineTo(ox + obs.w - 12, oy + obs.h);
-          ctx.lineTo(ox + obs.w + 8, GROUND_Y);
-          ctx.lineTo(ox - 8, GROUND_Y);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        } else if (obs.isZoneHazard === "whirlpool") {
-          ctx.save();
-          ctx.strokeStyle = "rgba(72, 219, 251, 0.35)";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(ox + obs.w / 2, oy + obs.h / 2, obs.suctionRadius, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-        }
-
         if (obs.isProximityMine) {
           const catCx = this.cat.x + this.cat.w / 2;
           const catCy = this.cat.y + this.cat.h / 2;

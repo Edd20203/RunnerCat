@@ -176,7 +176,7 @@
     function tryLockLandscape() {
       try {
         if (window.screen && window.screen.orientation && window.screen.orientation.lock) {
-          window.screen.orientation.lock("landscape").catch(() => {});
+          window.screen.orientation.lock("landscape").catch(() => { });
         }
       } catch (_err) {
         // Ignore on browsers that disallow orientation lock outside fullscreen
@@ -359,9 +359,8 @@
         const unlocked = RC.Levels.isLevelUnlocked(lvl.id);
         const card = document.createElement("button");
         card.type = "button";
-        card.className = `level-card${lvl.id === selectedLevelId ? " selected" : ""}${
-          !unlocked ? " locked" : ""
-        }`;
+        card.className = `level-card${lvl.id === selectedLevelId ? " selected" : ""}${!unlocked ? " locked" : ""
+          }`;
         card.dataset.levelId = lvl.id;
         card.disabled = !unlocked;
 
@@ -374,13 +373,13 @@
             lvl.mode === "spaceBoss" ||
             lvl.mode === "snowBoss" ||
             lvl.mode === "jungleBoss"
-          ? `Jefe: ${lvl.bossMaxHp} HP`
-          : "Sin meta (∞)";
+            ? `Jefe: ${lvl.bossMaxHp} HP`
+            : "Sin meta (∞)";
         const statusTag = !unlocked
           ? `<span class="level-badge-lock">🔒</span>`
           : rec.cleared
-          ? `<span class="level-stars">${"★".repeat(rec.stars || 1)}${"☆".repeat(Math.max(0, 3 - (rec.stars || 1)))}</span>`
-          : "";
+            ? `<span class="level-stars">${"★".repeat(rec.stars || 1)}${"☆".repeat(Math.max(0, 3 - (rec.stars || 1)))}</span>`
+            : "";
         const footerText = unlocked
           ? `HI: ${padScore(rec.hiScore)} · ${rec.bestDist}m`
           : `Supera el Nivel ${lvl.number - 1}`;
@@ -495,10 +494,10 @@
         ctrl === "gestures"
           ? "Toque+Botones"
           : ctrl === "joystick"
-          ? "Joystick"
-          : ctrl === "swipe"
-          ? "Puros Gestos"
-          : "Botones";
+            ? "Joystick"
+            : ctrl === "swipe"
+              ? "Puros Gestos"
+              : "Botones";
       lblCurCat.textContent = skin.name;
       lblCurCtrl.textContent = ctrlLabel;
       if (lblTitleCat) lblTitleCat.textContent = skin.name;
@@ -518,9 +517,8 @@
         const unlocked = RC.Levels.isCatUnlocked(skin.id);
         const card = document.createElement("button");
         card.type = "button";
-        card.className = `cat-card${skin.id === selectedCatId ? " selected" : ""}${
-          !unlocked ? " locked" : ""
-        }`;
+        card.className = `cat-card${skin.id === selectedCatId ? " selected" : ""}${!unlocked ? " locked" : ""
+          }`;
         card.disabled = !unlocked;
 
         const swatch = document.createElement("canvas");
@@ -621,7 +619,6 @@
           tutBtn.addEventListener("click", () => {
             RC.Audio.uiClick();
             hideAllOverlays();
-            hud.classList.remove("hidden");
             hud.classList.add("hidden");
             applyControlModeUI(false);
             if (zoneDemoBanner) zoneDemoBanner.classList.remove("hidden");
@@ -805,6 +802,8 @@
       hideAllOverlays();
       demoBanner.classList.add("hidden");
       introBanner.classList.add("hidden");
+      if (zoneDemoBanner) zoneDemoBanner.classList.add("hidden");
+      if (endingBanner) endingBanner.classList.add("hidden");
       hud.classList.remove("hidden");
       btnPause.classList.remove("hidden");
       btnMenuTop.classList.remove("hidden");
@@ -870,16 +869,16 @@
           data.level.mode === "swimBoss"
             ? "🦑 CALAMAR"
             : data.level.mode === "planeBoss"
-            ? "✈ AVIÓN JEFE"
-            : data.level.mode === "batBoss"
-            ? "💀 ESQUELETO"
-            : data.level.mode === "snowBoss"
-            ? "🐧 PINGÜINO"
-            : data.level.mode === "jungleBoss"
-            ? "🐍 SERPIENTE"
-            : data.level.mode === "spaceBoss"
-            ? "🛸 NAVE NODRIZA"
-            : "🐔 GALLINA";
+              ? "✈ AVIÓN JEFE"
+              : data.level.mode === "batBoss"
+                ? "💀 ESQUELETO"
+                : data.level.mode === "snowBoss"
+                  ? "🐧 PINGÜINO"
+                  : data.level.mode === "jungleBoss"
+                    ? "🐍 SERPIENTE"
+                    : data.level.mode === "spaceBoss"
+                      ? "🛸 NAVE NODRIZA"
+                      : "🐔 GALLINA";
         const pct = Math.max(0, (data.bossHp / data.bossMaxHp) * 100);
         hudGoalText.textContent = `${data.bossHp} / ${data.bossMaxHp} HP`;
         hudGoalBar.style.width = `${pct}%`;
@@ -993,7 +992,7 @@
         try {
           if (document.exitFullscreen) await document.exitFullscreen();
           else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        } catch (_err) {}
+        } catch (_err) { }
         syncFullscreenUI();
         return;
       }
@@ -1015,14 +1014,14 @@
             tryLockLandscape();
             syncFullscreenUI();
             return;
-          } catch (_err2) {}
+          } catch (_err2) { }
         }
       }
       // Fallback (e.g. iPhone Safari without Fullscreen API on documentElement)
       pseudoFullscreen = true;
       try {
         window.scrollTo(0, 1);
-      } catch (_err) {}
+      } catch (_err) { }
       syncFullscreenUI();
     }
     if (btnFullscreen) {
@@ -1233,7 +1232,7 @@
         if (el.setPointerCapture) {
           try {
             el.setPointerCapture(e.pointerId);
-          } catch (_err) {}
+          } catch (_err) { }
         }
       });
       el.addEventListener("pointermove", (e) => {
@@ -1269,10 +1268,10 @@
           mode === "buttons"
             ? "⚙ ORDEN DE BOTONES INFERIORES"
             : mode === "gestures"
-            ? "⚙ ARRASTRA LOS BOTONES A TU POSICIÓN IDEAL"
-            : mode === "swipe"
-            ? "⚙ AJUSTA EL LÍMITE ENTRE GESTOS (IZQ) Y ARAÑAR (DER)"
-            : "⚙ ARRASTRA EL JOYSTICK Y BOTÓN DE ARAÑAR";
+              ? "⚙ ARRASTRA LOS BOTONES A TU POSICIÓN IDEAL"
+              : mode === "swipe"
+                ? "⚙ AJUSTA EL LÍMITE ENTRE GESTOS (IZQ) Y ARAÑAR (DER)"
+                : "⚙ ARRASTRA EL JOYSTICK Y BOTÓN DE ARAÑAR";
       }
 
       if (mode === "buttons") {
@@ -1354,7 +1353,7 @@
           if (splitHandle.setPointerCapture) {
             try {
               splitHandle.setPointerCapture(e.pointerId);
-            } catch (_err) {}
+            } catch (_err) { }
           }
         });
         splitHandle.addEventListener("pointermove", (e) => {
@@ -1469,12 +1468,12 @@
         const tag = !unlocked
           ? "Bloqueado"
           : it.category === "bonus"
-          ? "Bonus"
-          : it.category === "boss"
-          ? "Jefe"
-          : it.destructible
-          ? "Destructible"
-          : "Esquivar";
+            ? "Bonus"
+            : it.category === "boss"
+              ? "Jefe"
+              : it.destructible
+                ? "Destructible"
+                : "Esquivar";
         const info = document.createElement("div");
         info.className = "ency-info";
         info.innerHTML = unlocked
@@ -1598,9 +1597,8 @@
           const unlocked = RC.Levels.isCustomUnlocked(item.req);
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `custom-pill${currentVal === item.id ? " selected" : ""}${
-            !unlocked ? " locked" : ""
-          }`;
+          btn.className = `custom-pill${currentVal === item.id ? " selected" : ""}${!unlocked ? " locked" : ""
+            }`;
           btn.disabled = !unlocked;
           const dot = isColor
             ? `<span class="color-dot" style="background:${item.body}"></span>`
@@ -1693,9 +1691,8 @@
           const unlocked = Boolean(achMap[a.id]) || RC.Storage.isDevUnlockAll();
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `ach-pill${unlocked ? " unlocked" : ""}${
-            activeTitle === a.title ? " active" : ""
-          }`;
+          btn.className = `ach-pill${unlocked ? " unlocked" : ""}${activeTitle === a.title ? " active" : ""
+            }`;
           btn.disabled = !unlocked;
           btn.title = a.desc;
           btn.textContent = unlocked ? `🏆 ${a.name} (${a.title})` : `🔒 ${a.name}`;
@@ -2286,7 +2283,7 @@
         if (joystickBase.setPointerCapture) {
           try {
             joystickBase.setPointerCapture(e.pointerId);
-          } catch (_err) {}
+          } catch (_err) { }
         }
         updateStick(e.clientX, e.clientY);
       });
@@ -2355,7 +2352,7 @@
         if (swipeLeftZone.setPointerCapture) {
           try {
             swipeLeftZone.setPointerCapture(e.pointerId);
-          } catch (_err) {}
+          } catch (_err) { }
         }
       });
 
@@ -2529,7 +2526,7 @@
           deferredInstallPrompt.prompt();
           try {
             await deferredInstallPrompt.userChoice;
-          } catch (_err) {}
+          } catch (_err) { }
           deferredInstallPrompt = null;
           btnInstallPwa.classList.add("hidden");
         } else if (isIos) {

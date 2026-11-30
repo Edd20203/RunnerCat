@@ -1520,7 +1520,8 @@ kbd {
   }
 
   .hud-center {
-    display: none;
+    display: flex;
+    max-width: 145px;
   }
 
   .desktop-hints {
