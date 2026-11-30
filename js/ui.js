@@ -13,8 +13,10 @@
     const elGlobalHi = document.getElementById("global-hi-score");
     const btnSound = document.getElementById("btn-sound");
     const btnMusic = document.getElementById("btn-music");
+    const btnFullscreen = document.getElementById("btn-fullscreen");
     const btnPause = document.getElementById("btn-pause");
     const btnMenuTop = document.getElementById("btn-menu-top");
+    const bottomBar = document.getElementById("bottom-bar");
 
     // Screens & HUD
     const hud = document.getElementById("hud");
@@ -138,12 +140,14 @@
     const touchControlsBar = document.getElementById("touch-controls");
     const touchSlow = document.getElementById("touch-slow");
     const touchDuck = document.getElementById("touch-duck");
+    const touchDash = document.getElementById("touch-dash");
     const touchClaw = document.getElementById("touch-claw");
     const touchJump = document.getElementById("touch-jump");
     const gestureControls = document.getElementById("gesture-controls");
     const gestureLeftZone = document.getElementById("gesture-left-zone");
     const gestureSlowBtn = document.getElementById("gesture-slow-btn");
     const gestureDuckBtn = document.getElementById("gesture-duck-btn");
+    const gestureDashBtn = document.getElementById("gesture-dash-btn");
     const gestureFireBtn = document.getElementById("gesture-fire-btn");
     const joystickControls = document.getElementById("joystick-controls");
     const joystickBase = document.getElementById("joystick-base");
@@ -427,7 +431,7 @@
     function applyControlLayout() {
       const layout = RC.Storage.getControlLayout();
       if (touchControlsBar && Array.isArray(layout.buttonOrder)) {
-        const btnMap = { slow: touchSlow, duck: touchDuck, claw: touchClaw, jump: touchJump };
+        const btnMap = { slow: touchSlow, duck: touchDuck, dash: touchDash, claw: touchClaw, jump: touchJump };
         layout.buttonOrder.forEach((k) => {
           if (btnMap[k]) touchControlsBar.appendChild(btnMap[k]);
         });
@@ -437,6 +441,10 @@
         if (gp.claw && gestureFireBtn) {
           gestureFireBtn.style.left = `${gp.claw.x}%`;
           gestureFireBtn.style.top = `${gp.claw.y}%`;
+        }
+        if (gp.dash && gestureDashBtn) {
+          gestureDashBtn.style.left = `${gp.dash.x}%`;
+          gestureDashBtn.style.top = `${gp.dash.y}%`;
         }
         if (gp.duck && gestureDuckBtn) {
           gestureDuckBtn.style.left = `${gp.duck.x}%`;
@@ -474,6 +482,9 @@
         swipeControls.classList.toggle("hidden", !(playing && mode === "swipe"));
       }
       touchControlsBar.classList.toggle("hidden", playing && mode !== "buttons");
+      if (bottomBar) {
+        bottomBar.classList.toggle("hidden", playing && mode !== "buttons");
+      }
     }
 
     function refreshModeBadges() {
@@ -850,6 +861,8 @@
         meterDashRow.classList.toggle("hidden", !data.dashAllowed);
         meterDash.style.width = `${data.dashPct != null ? data.dashPct : 100}%`;
       }
+      if (touchDash) touchDash.classList.toggle("hidden", !data.dashAllowed);
+      if (gestureDashBtn) gestureDashBtn.classList.toggle("hidden", !data.dashAllowed);
 
       if (data.bossHp != null && data.bossMaxHp) {
         levelProgressWrap.classList.remove("hidden");
@@ -957,6 +970,66 @@
         refreshSoundBtn();
       });
     }
+
+    // ---- Fullscreen Mode (Mobile & Desktop) ----
+    let pseudoFullscreen = false;
+    function isNativeFullscreen() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+    function syncFullscreenUI() {
+      const active = isNativeFullscreen() || pseudoFullscreen;
+      document.documentElement.classList.toggle("is-fullscreen", active);
+      document.body.classList.toggle("is-fullscreen", active);
+      if (btnFullscreen) {
+        btnFullscreen.textContent = active ? "✕ SALIR" : "⛶ FULL";
+        btnFullscreen.classList.toggle("btn-dev-active", active);
+      }
+    }
+    async function toggleFullscreen() {
+      RC.Audio.uiClick();
+      const docEl = document.documentElement;
+      if (isNativeFullscreen()) {
+        pseudoFullscreen = false;
+        try {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (_err) {}
+        syncFullscreenUI();
+        return;
+      }
+      if (pseudoFullscreen) {
+        pseudoFullscreen = false;
+        syncFullscreenUI();
+        return;
+      }
+      const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+      if (req) {
+        try {
+          await req.call(docEl, { navigationUI: "hide" });
+          tryLockLandscape();
+          syncFullscreenUI();
+          return;
+        } catch (_err) {
+          try {
+            await req.call(docEl);
+            tryLockLandscape();
+            syncFullscreenUI();
+            return;
+          } catch (_err2) {}
+        }
+      }
+      // Fallback (e.g. iPhone Safari without Fullscreen API on documentElement)
+      pseudoFullscreen = true;
+      try {
+        window.scrollTo(0, 1);
+      } catch (_err) {}
+      syncFullscreenUI();
+    }
+    if (btnFullscreen) {
+      btnFullscreen.addEventListener("click", toggleFullscreen);
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenUI);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
 
     function openControlsModal(nextReturn) {
       returnScreen = nextReturn;
@@ -1185,7 +1258,7 @@
     function renderControlCustomizer() {
       const mode = RC.Storage.getControlMode();
       const layout = RC.Storage.getControlLayout();
-      const labels = { slow: "⏱ LENTO", duck: "⬇ AGACHAR", claw: "🐾 ARAÑAR", jump: "⬆ SALTAR" };
+      const labels = { slow: "⏱ LENTO", duck: "⬇ AGACHAR", dash: "💨 DASH", claw: "🐾 ARAÑAR", jump: "⬆ SALTAR" };
 
       drawControlPreviewScene();
       ctrlOrderPanel.classList.toggle("hidden", mode !== "buttons");
@@ -1246,6 +1319,7 @@
         const btns = [
           { id: "slow", cls: "gesture-btn gesture-slow-btn gesture-btn-draggable ctrl-drag-item", text: "⏱ LENTO", pos: layout.gesturePos.slow },
           { id: "duck", cls: "gesture-btn gesture-duck-btn gesture-btn-draggable ctrl-drag-item", text: "⬇ AGACHAR", pos: layout.gesturePos.duck },
+          { id: "dash", cls: "gesture-btn gesture-dash-btn gesture-btn-draggable ctrl-drag-item", text: "💨 DASH", pos: layout.gesturePos.dash || { x: 71, y: 75 } },
           { id: "claw", cls: "gesture-btn gesture-fire-btn gesture-btn-draggable ctrl-drag-item", text: "🐾 ARAÑAR", pos: layout.gesturePos.claw }
         ];
         btns.forEach((b) => {
@@ -1997,11 +2071,16 @@
       }
 
       // Claw Slash / Special Wall Break / Plane Shoot
-      if (code === "KeyX" || code === "KeyJ" || code === "ArrowRight" || code === "KeyD") {
+      if (code === "KeyX" || code === "KeyJ" || code === "KeyD") {
         game.setFire(true);
         if (!e.repeat) {
           game.pressClaw();
         }
+      }
+
+      // Dash (C or Right Arrow)
+      if ((code === "KeyC" || code === "ArrowRight") && !e.repeat) {
+        game.pressDash();
       }
 
       // Slow-Motion (Hold)
@@ -2022,7 +2101,7 @@
       if (code === "ArrowDown" || code === "KeyS") {
         game.setDuck(false);
       }
-      if (code === "KeyX" || code === "KeyJ" || code === "ArrowRight" || code === "KeyD") {
+      if (code === "KeyX" || code === "KeyJ" || code === "KeyD") {
         game.setFire(false);
       }
       if (code === "ShiftLeft" || code === "ShiftRight" || code === "ArrowLeft" || code === "KeyA") {
@@ -2073,6 +2152,16 @@
       () => game.setSlow(true),
       () => game.setSlow(false)
     );
+    if (touchDash) {
+      touchDash.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        touchDash.classList.add("active");
+        game.pressDash();
+      });
+      touchDash.addEventListener("pointerup", () => touchDash.classList.remove("active"));
+      touchDash.addEventListener("pointerleave", () => touchDash.classList.remove("active"));
+      touchDash.addEventListener("pointercancel", () => touchDash.classList.remove("active"));
+    }
     touchClaw.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       touchClaw.classList.add("active");
@@ -2109,6 +2198,17 @@
       () => game.setDuck(true),
       () => game.setDuck(false)
     );
+    if (gestureDashBtn) {
+      gestureDashBtn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        gestureDashBtn.classList.add("active");
+        game.pressDash();
+      });
+      const releaseGestureDash = () => gestureDashBtn.classList.remove("active");
+      gestureDashBtn.addEventListener("pointerup", releaseGestureDash);
+      gestureDashBtn.addEventListener("pointerleave", releaseGestureDash);
+      gestureDashBtn.addEventListener("pointercancel", releaseGestureDash);
+    }
     bindHoldButton(
       gestureFireBtn,
       () => {

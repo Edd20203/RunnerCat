@@ -18,9 +18,10 @@
     controlMode: "buttons",
     controlChosen: false,
     controlLayout: {
-      buttonOrder: ["slow", "duck", "claw", "jump"],
+      buttonOrder: ["slow", "duck", "dash", "claw", "jump"],
       gesturePos: {
         claw: { x: 86, y: 72 },
+        dash: { x: 71, y: 75 },
         duck: { x: 72, y: 52 },
         slow: { x: 86, y: 42 }
       },
@@ -90,7 +91,13 @@
         controlLayout: {
           buttonOrder:
             parsed && parsed.controlLayout && Array.isArray(parsed.controlLayout.buttonOrder)
-              ? parsed.controlLayout.buttonOrder
+              ? (parsed.controlLayout.buttonOrder.includes("dash")
+                  ? parsed.controlLayout.buttonOrder
+                  : [
+                      ...parsed.controlLayout.buttonOrder.slice(0, 2),
+                      "dash",
+                      ...parsed.controlLayout.buttonOrder.slice(2)
+                    ])
               : [...DEFAULT_DATA.controlLayout.buttonOrder],
           gesturePos: {
             ...DEFAULT_DATA.controlLayout.gesturePos,

@@ -44,6 +44,9 @@
         <button id="btn-music" class="icon-btn" title="Activar/Desactivar música" aria-label="Música">
           🎵 MUS
         </button>
+        <button id="btn-fullscreen" class="icon-btn" title="Pantalla completa" aria-label="Pantalla completa" type="button">
+          ⛶ FULL
+        </button>
         <button id="btn-pause" class="icon-btn hidden" title="Pausar (P / Esc)" aria-label="Pausa">
           ⏸ PAUSA
         </button>
@@ -71,13 +74,13 @@
                 <div id="meter-slow" class="meter-fill meter-slow" style="width: 100%"></div>
               </div>
             </div>
-            <div class="meter-row" title="Presiona X, J o → para arañar enemigos">
+            <div class="meter-row" title="Presiona X, J o D para arañar enemigos">
               <span class="meter-label">🐾 ZARPA</span>
               <div class="meter-track">
                 <div id="meter-claw" class="meter-fill meter-claw" style="width: 100%"></div>
               </div>
             </div>
-            <div id="meter-dash-row" class="meter-row" title="Adelante en Joystick para Dash">
+            <div id="meter-dash-row" class="meter-row" title="Presiona C, →, Dash o adelante en Joystick/Gestos">
               <span class="meter-label">💨 DASH</span>
               <div class="meter-track">
                 <div id="meter-dash" class="meter-fill meter-dash" style="width: 100%"></div>
@@ -125,6 +128,8 @@
             LENTO</button>
           <button id="gesture-duck-btn" class="gesture-btn gesture-duck-btn gesture-btn-draggable" type="button">⬇
             AGACHAR</button>
+          <button id="gesture-dash-btn" class="gesture-btn gesture-dash-btn gesture-btn-draggable" type="button">💨
+            DASH</button>
           <button id="gesture-fire-btn" class="gesture-btn gesture-fire-btn gesture-btn-draggable" type="button">🐾
             ARAÑAR</button>
         </div>
@@ -545,7 +550,7 @@
 
         <!-- Button Order Panel (Buttons Mode) -->
         <div id="ctrl-order-panel" class="menu-card ctrl-order-panel hidden">
-          <p class="modal-subtitle" style="margin-bottom:8px;">Usa las flechas ◀ ▶ para cambiar el orden de los 4
+          <p class="modal-subtitle" style="margin-bottom:8px;">Usa las flechas ◀ ▶ para cambiar el orden de los
             botones inferiores (se ven abajo en vivo):</p>
           <div id="ctrl-order-list" class="ctrl-order-list"></div>
         </div>
@@ -588,9 +593,13 @@
                   avión</strong> (N9-N12)</span>
             </div>
             <div class="control-item">
-              <kbd>X</kbd> / <kbd>J</kbd> / <kbd>→</kbd> / <kbd>D</kbd>
+              <kbd>X</kbd> / <kbd>J</kbd> / <kbd>D</kbd>
               <span><strong>Zarpazo / Lanzar Minas (N5-N8) / Disparar y Misiles (N9-N12) / Golpear Jefe
                   (N4)</strong></span>
+            </div>
+            <div class="control-item">
+              <kbd>C</kbd> / <kbd>→</kbd>
+              <span><strong>Dash / Impulso rápido</strong> (en niveles terrestres, cielo espacial, nieve y selva)</span>
             </div>
             <div class="control-item">
               <kbd>SHIFT</kbd> / <kbd>←</kbd> / <kbd>A</kbd>
@@ -736,17 +745,19 @@
     </div>
 
     <!-- Bottom Control Strip & Touch Controls -->
-    <footer class="bottom-bar">
+    <footer class="bottom-bar" id="bottom-bar">
       <div class="desktop-hints">
         <span><kbd>ESPACIO</kbd>/<kbd>↑</kbd> Saltar (x2)</span>
         <span><kbd>↓</kbd> Agacharse</span>
-        <span><kbd>X</kbd>/<kbd>→</kbd> Arañar</span>
+        <span><kbd>X</kbd>/<kbd>J</kbd> Arañar</span>
+        <span><kbd>C</kbd>/<kbd>→</kbd> Dash</span>
         <span><kbd>SHIFT</kbd>/<kbd>←</kbd> Ralentizar</span>
         <span><kbd>P</kbd> Pausa</span>
       </div>
       <div class="touch-controls" id="touch-controls">
         <button id="touch-slow" class="touch-btn touch-slow">⏱ LENTO</button>
         <button id="touch-duck" class="touch-btn touch-duck">⬇ AGACHAR</button>
+        <button id="touch-dash" class="touch-btn touch-dash">💨 DASH</button>
         <button id="touch-claw" class="touch-btn touch-claw">🐾 ARAÑAR</button>
         <button id="touch-jump" class="touch-btn touch-jump">⬆ SALTAR</button>
       </div>
