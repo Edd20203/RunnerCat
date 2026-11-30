@@ -1890,6 +1890,68 @@
           extraSpeed: 50,
           bobPhase: Math.random() * Math.PI * 2
         };
+      } else if (type === "comet") {
+        const cy = 28 + Math.random() * Math.max(40, GROUND_Y - 102);
+        obs = {
+          type,
+          isComet: true,
+          sprite: "comet1",
+          animFrames: ["comet1", "comet2"],
+          x,
+          y: cy,
+          w: 42,
+          h: 30,
+          vy: (Math.random() - 0.5) * 48,
+          trailTimer: 0,
+          scratchable: true,
+          shootable: true,
+          points: 70,
+          extraSpeed: 110 + Math.random() * 290
+        };
+      } else if (type === "alienFanShip") {
+        const laneY = 44 + Math.random() * Math.max(40, GROUND_Y - 134);
+        obs = {
+          type,
+          sprite: "alienFanShip1",
+          animFrames: ["alienFanShip1", "alienFanShip2"],
+          x,
+          y: laneY,
+          baseY: laneY,
+          bobAmp: 12,
+          bobPhase: Math.random() * Math.PI * 2,
+          w: 42,
+          h: 36,
+          scratchable: true,
+          shootable: true,
+          canFanShoot: true,
+          shootTimer: 0.45 + Math.random() * 0.55,
+          points: 95,
+          extraSpeed: 40 + Math.random() * 55
+        };
+      } else if (type === "alienMissileShip") {
+        const laneY = 36 + Math.random() * Math.max(40, GROUND_Y - 122);
+        obs = {
+          type,
+          sprite: "alienMissileShip1",
+          animFrames: ["alienMissileShip1", "alienMissileShip2"],
+          x,
+          y: laneY,
+          baseY: laneY,
+          bobAmp: 10,
+          bobPhase: Math.random() * Math.PI * 2,
+          w: 42,
+          h: 27,
+          scratchable: true,
+          shootable: true,
+          canAimMissile: true,
+          aimAnyDir: true,
+          missileSpeedRange: [260, 560],
+          shootTimer: 0.45 + Math.random() * 0.5,
+          points: 110,
+          extraSpeed: -20 + Math.random() * 210,
+          speedVarAmp: 50 + Math.random() * 60,
+          speedVarPhase: Math.random() * Math.PI * 2
+        };
       } else if (type === "spaceRock") {
         const floating = Math.random() < 0.35;
         const ry = floating ? GROUND_Y - 88 : GROUND_Y - 24;
@@ -3442,6 +3504,8 @@
           ? ["#82ccdd", "#4a69bd", "#ffd32a"]
           : obs.type === "seaweed"
           ? ["#2ed573", "#168246", "#a3cb38"]
+          : obs.isComet
+          ? ["#48dbfb", "#ffd32a", "#ffffff"]
           : ["#ff6b81", "#ffd32a", "#ffffff"];
 
       for (let i = 0; i < 14; i++) {
@@ -3487,7 +3551,8 @@
           obs.x += obs.vx * worldDt;
           obs.y += obs.vy * worldDt;
         } else {
-          obs.x -= movePx + (obs.extraSpeed || 0) * worldDt;
+          const speedMod = obs.speedVarAmp ? Math.sin(this.time * 3.4 + (obs.speedVarPhase || 0)) * obs.speedVarAmp : 0;
+          obs.x -= Math.max(40 * worldDt, movePx + ((obs.extraSpeed || 0) + speedMod) * worldDt);
         }
         if (obs.canHop) {
           if (obs.multiHop) {
@@ -3512,6 +3577,32 @@
           }
         } else if (!obs.lockedTrajectory && obs.vy) {
           obs.y += obs.vy * worldDt;
+        }
+
+        if (obs.isComet) {
+          if (obs.y < 14) {
+            obs.y = 14;
+            obs.vy = Math.abs(obs.vy || 18);
+          } else if (obs.y + obs.h > GROUND_Y - 4) {
+            obs.y = GROUND_Y - 4 - obs.h;
+            obs.vy = -Math.abs(obs.vy || 18);
+          }
+          obs.trailTimer -= worldDt;
+          if (obs.trailTimer <= 0 && obs.x > -40 && obs.x < WIDTH + 30) {
+            obs.trailTimer = 0.022;
+            const tailColors = ["#48dbfb", "#00d2d3", "#ffd32a", "#ffffff"];
+            for (let t = 0; t < 2; t++) {
+              this.spawnParticle(
+                obs.x + obs.w - 4 + Math.random() * 6,
+                obs.y + 4 + Math.random() * (obs.h - 8),
+                110 + Math.random() * 110,
+                -(obs.vy || 0) * 0.4 + (Math.random() - 0.5) * 34,
+                tailColors[(t + Math.floor(Math.random() * tailColors.length)) % tailColors.length],
+                4 + Math.floor(Math.random() * 4),
+                0.22 + Math.random() * 0.16
+              );
+            }
+          }
         }
 
         if (obs.swoop && obs.baseY != null && obs.x < this.cat.x + 320 && obs.x > this.cat.x) {
@@ -3570,6 +3661,28 @@
           }
         }
 
+        if (obs.canFanShoot && obs.x < WIDTH - 30 && obs.x > this.cat.x + 100) {
+          obs.shootTimer -= worldDt;
+          if (obs.shootTimer <= 0) {
+            obs.shootTimer = 1.25 + Math.random() * 0.65;
+            RC.Audio.shoot();
+            const fanAngles = this.level.id === "space2" ? [-0.36, 0, 0.36] : [-0.42, -0.14, 0.14, 0.42];
+            const spd = 340;
+            const sy = obs.y + Math.floor(obs.h * 0.5) - 4;
+            fanAngles.forEach((a) => {
+              this.alienShots.push({
+                isFanShot: true,
+                x: obs.x - 6,
+                y: sy,
+                w: 11,
+                h: 8,
+                vx: -Math.cos(a) * spd,
+                vy: Math.sin(a) * spd
+              });
+            });
+          }
+        }
+
         if (obs.canDropBomb && obs.x < WIDTH - 20 && obs.x > this.cat.x + 60) {
           obs.shootTimer -= worldDt;
           if (obs.shootTimer <= 0) {
@@ -3588,28 +3701,32 @@
           }
         }
 
-        if (obs.canAimMissile && obs.x < WIDTH - 20 && obs.x > this.cat.x + 80) {
+        if (obs.canAimMissile && obs.x < WIDTH - 20 && obs.x > (obs.aimAnyDir ? 16 : this.cat.x + 80)) {
           obs.shootTimer -= worldDt;
           if (obs.shootTimer <= 0) {
-            obs.shootTimer = 0.7 + Math.random() * 0.55;
-            RC.Audio.shoot();
             const sx = obs.x + 6;
             const sy = obs.y + Math.floor(obs.h * 0.5);
             const tx = this.cat.x + this.cat.w * 0.5;
             const ty = this.cat.y + this.cat.h * 0.5;
             const dx = tx - sx;
             const dy = ty - sy;
-            const dist = Math.max(1, Math.hypot(dx, dy));
-            const spd = 470;
-            this.alienShots.push({
-              isEnemyMissile: true,
-              x: sx,
-              y: sy,
-              w: 14,
-              h: 10,
-              vx: (dx / dist) * spd,
-              vy: (dy / dist) * spd
-            });
+            const dist = Math.hypot(dx, dy);
+            if (dist > 48) {
+              obs.shootTimer = 0.7 + Math.random() * 0.55;
+              RC.Audio.shoot();
+              const spd = obs.missileSpeedRange
+                ? obs.missileSpeedRange[0] + Math.random() * (obs.missileSpeedRange[1] - obs.missileSpeedRange[0])
+                : 470;
+              this.alienShots.push({
+                isEnemyMissile: true,
+                x: sx,
+                y: sy,
+                w: 14,
+                h: 10,
+                vx: (dx / dist) * spd,
+                vy: (dy / dist) * spd
+              });
+            }
           }
         }
 
@@ -4355,6 +4472,11 @@
           ctx.fillStyle = "#ffd32a";
           ctx.fillRect(-11, -3, 4, 6);
           ctx.restore();
+        } else if (s.isFanShot) {
+          ctx.fillStyle = "#e84393";
+          ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.w, s.h);
+          ctx.fillStyle = "#00d2d3";
+          ctx.fillRect(Math.floor(s.x + 2), Math.floor(s.y + 2), s.w - 4, s.h - 4);
         } else {
           ctx.fillStyle = "#ff4757";
           ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.w, s.h);

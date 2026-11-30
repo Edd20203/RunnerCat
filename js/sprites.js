@@ -993,6 +993,98 @@
         "...DD..."
       ]
     },
+    comet1: {
+      palette: { W: "#ffffff", C: "#48dbfb", B: "#00d2d3", Y: "#ffd32a" },
+      matrix: [
+        ".....CCC..C...",
+        "...CCWWBCC..B.",
+        "..CWWWWWCBBBB.",
+        ".CWWYYWWCBBCC.",
+        "CWWYYYYWCBB..C",
+        "CWWYYYYWCBBCC.",
+        ".CWWYYWWCBB...",
+        "..CWWWWWCBBBC.",
+        "...CCWWBCC..B.",
+        ".....CCC......"
+      ]
+    },
+    comet2: {
+      palette: { W: "#ffffff", C: "#48dbfb", B: "#00d2d3", Y: "#ffd32a" },
+      matrix: [
+        "....CCCC...B..",
+        "...CCWWBC..CC.",
+        "..CWWWWWCBB..C",
+        ".CWWYYWWCBBBB.",
+        "CWWYYYYWCBBCCC",
+        "CWWYYYYWCBB..B",
+        ".CWWYYWWCBBBC.",
+        "..CWWWWWCBB...",
+        "...CCWWBCC.C..",
+        ".....CCC....B."
+      ]
+    },
+    alienFanShip1: {
+      palette: { P: "#9b59b6", M: "#e84393", D: "#341f97", C: "#00d2d3", Y: "#ffd32a", W: "#ffffff" },
+      matrix: [
+        "....MMMMMM....",
+        "..MMPPPPPPPM..",
+        "CC.DPPPPPPPPM.",
+        "..DDPPPCCCPPM.",
+        "..DPPPCCWCCPPD",
+        "CCCPPPCCWCCPPD",
+        "CCCPPPCCYCCPPD",
+        "..DPPPCCCCCPPD",
+        "..DDPPPPPPPPM.",
+        "CC.DPPPPPPPPM.",
+        "..MMPPPPPPPM..",
+        "....MMMMMM...."
+      ]
+    },
+    alienFanShip2: {
+      palette: { P: "#9b59b6", M: "#e84393", D: "#341f97", C: "#00d2d3", Y: "#ffd32a", W: "#ffffff" },
+      matrix: [
+        "....MMMMMM....",
+        "..MMPPPPPPPM..",
+        "YC.DPPPPPPPPM.",
+        "..DDPPPCCCPPM.",
+        "..DPPPCCWCCPPY",
+        "YYCPPPCCYCCPPY",
+        "CCCPPPCCWCCPPY",
+        "..DPPPCCCCCPPD",
+        "..DDPPPPPPPPM.",
+        "YC.DPPPPPPPPM.",
+        "..MMPPPPPPPM..",
+        "....MMMMMM...."
+      ]
+    },
+    alienMissileShip1: {
+      palette: { G: "#2ed573", D: "#1e8449", K: "#222f3e", R: "#ff4757", Y: "#ffd32a", W: "#ffffff" },
+      matrix: [
+        "......DDDD....",
+        "....DDGGGGDD..",
+        "..DDGGWWWWGGD.",
+        ".DGGGWRRRRWGGK",
+        "DGGGGGRRRRGGGY",
+        "DGGGGGGGGGGGGK",
+        ".DDDDKKKKDDDD.",
+        "..RRRDDDDDRRR.",
+        "..YYR.....YYR."
+      ]
+    },
+    alienMissileShip2: {
+      palette: { G: "#2ed573", D: "#1e8449", K: "#222f3e", R: "#ff4757", Y: "#ffd32a", W: "#ffffff" },
+      matrix: [
+        "......DDDD....",
+        "....DDGGGGDD..",
+        "..DDGGWWWWGGD.",
+        ".DGGGWRYYRWGGK",
+        "DGGGGGRYYRGGGR",
+        "DGGGGGGGGGGGGY",
+        ".DDDDKKKKDDDD.",
+        "..RRRDDDDDRRR.",
+        "..WYR.....WYR."
+      ]
+    },
     alienWalker1: {
       palette: { D: "#0e2918", G: "#2ed573", L: "#7bed9f", E: "#ff4757", P: "#a55eea" },
       matrix: [

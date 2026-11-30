@@ -1295,7 +1295,7 @@
       dayNightCycleDist: 280,
       bgStyle: "neon",
       previewGradient: "linear-gradient(90deg, #0c2461 0%, #6c5ce7 55%, #00d2d3 100%)",
-      description: "Gravedad lunar: salta alto, flota y usa tu láser (X) contra alienígenas.",
+      description: "Gravedad lunar: salta alto, flota, esquiva cometas con estela y usa tu láser (X).",
       day: {
         skyTop: "#0a0e29",
         skyBottom: "#1b2452",
@@ -1319,9 +1319,10 @@
         sunMoon: "#48dbfb"
       },
       obstacles: [
-        { type: "alienWalker", weight: 32 },
-        { type: "alienFloater", weight: 32 },
-        { type: "spaceRock", weight: 36 }
+        { type: "alienWalker", weight: 28 },
+        { type: "alienFloater", weight: 28 },
+        { type: "comet", weight: 18 },
+        { type: "spaceRock", weight: 26 }
       ]
     },
     {
@@ -1340,7 +1341,7 @@
       dayNightCycleDist: 260,
       bgStyle: "neon",
       previewGradient: "linear-gradient(90deg, #341f97 0%, #ee5253 55%, #48dbfb 100%)",
-      description: "Aliens con disparo láser en tierra y aire. ¡Calcula tus saltos flotantes!",
+      description: "Aliens disparan en tierra, aire y abanico entre cometas veloces. ¡Calcula tus saltos flotantes!",
       day: {
         skyTop: "#130f40",
         skyBottom: "#30336b",
@@ -1364,9 +1365,11 @@
         sunMoon: "#ff9ff3"
       },
       obstacles: [
-        { type: "alienWalker", weight: 34 },
-        { type: "alienFloater", weight: 36 },
-        { type: "spaceRock", weight: 30 }
+        { type: "alienWalker", weight: 22 },
+        { type: "alienFloater", weight: 22 },
+        { type: "alienFanShip", weight: 20 },
+        { type: "comet", weight: 18 },
+        { type: "spaceRock", weight: 18 }
       ]
     },
     {
@@ -1385,7 +1388,7 @@
       dayNightCycleDist: 240,
       bgStyle: "neon",
       previewGradient: "linear-gradient(90deg, #ff4757 0%, #5f27cd 55%, #00d2d3 100%)",
-      description: "Oleadas espaciales intensas: alienígenas armados y rocas lunares.",
+      description: "Oleadas intensas: cometas rápidos, naves con disparo en abanico y naves lanzamisiles.",
       day: {
         skyTop: "#2c0735",
         skyBottom: "#61135e",
@@ -1409,9 +1412,12 @@
         sunMoon: "#48dbfb"
       },
       obstacles: [
-        { type: "alienWalker", weight: 36 },
-        { type: "alienFloater", weight: 38 },
-        { type: "spaceRock", weight: 26 }
+        { type: "alienWalker", weight: 18 },
+        { type: "alienFloater", weight: 18 },
+        { type: "alienFanShip", weight: 20 },
+        { type: "alienMissileShip", weight: 18 },
+        { type: "comet", weight: 14 },
+        { type: "spaceRock", weight: 12 }
       ]
     },
     {
@@ -1430,7 +1436,7 @@
       dayNightCycleDist: 210,
       bgStyle: "neon",
       previewGradient: "linear-gradient(90deg, #000000 0%, #5352ed 50%, #ff4757 100%)",
-      description: "Antesala final: OVNIs abductores con rayo de luz y lluvia de láseres alienígenas.",
+      description: "Antesala final: cometas con estela, naves en abanico, misiles teledirigidos y OVNIs abductores.",
       day: {
         skyTop: "#130f40",
         skyBottom: "#08061c",
@@ -1454,9 +1460,12 @@
         sunMoon: "#48dbfb"
       },
       obstacles: [
-        { type: "alienWalker", weight: 38 },
-        { type: "alienFloater", weight: 40 },
-        { type: "spaceRock", weight: 22 }
+        { type: "alienWalker", weight: 14 },
+        { type: "alienFloater", weight: 14 },
+        { type: "alienFanShip", weight: 22 },
+        { type: "alienMissileShip", weight: 24 },
+        { type: "comet", weight: 16 },
+        { type: "spaceRock", weight: 10 }
       ]
     },
     {
@@ -2273,9 +2282,12 @@
         sunMoon: "#48dbfb"
       },
       obstacles: [
-        { type: "alienWalker", weight: 35 },
-        { type: "alienFloater", weight: 37 },
-        { type: "spaceRock", weight: 28 }
+        { type: "alienWalker", weight: 18 },
+        { type: "alienFloater", weight: 18 },
+        { type: "alienFanShip", weight: 20 },
+        { type: "alienMissileShip", weight: 18 },
+        { type: "comet", weight: 14 },
+        { type: "spaceRock", weight: 12 }
       ]
     },
     {
@@ -2552,6 +2564,9 @@
     { id: "enemyPlaneFast", name: "Caza Supersónico", sprite: "enemyPlaneFast1", category: "enemy", destructible: true, zone: "Avión", desc: "Pasa a toda velocidad y dispara misiles teledirigidos hacia ti." },
     { id: "alienWalker", name: "Alien Caminante", sprite: "alienWalker1", category: "enemy", destructible: true, zone: "Espacio", desc: "Camina en la luna y dispara láser." },
     { id: "alienFloater", name: "Alien Flotador", sprite: "alienFloater1", category: "enemy", destructible: true, zone: "Espacio", desc: "Flota en el espacio y dispara plasma." },
+    { id: "comet", name: "Cometa Veloz", sprite: "comet1", category: "enemy", destructible: true, zone: "Espacio", desc: "Cruza el espacio a distintas velocidades dejando una estela luminosa." },
+    { id: "alienFanShip", name: "Nave Abanico", sprite: "alienFanShip1", category: "enemy", destructible: true, zone: "Espacio", desc: "Nave interceptora que dispara ráfagas de plasma en abanico." },
+    { id: "alienMissileShip", name: "Nave Lanzamisiles", sprite: "alienMissileShip1", category: "enemy", destructible: true, zone: "Espacio", desc: "Vuela a velocidad variable lanzando misiles dirigidos hacia el gatito." },
     { id: "polarBear", name: "Oso Polar", sprite: "polarBear1", category: "enemy", destructible: true, zone: "Nieve", desc: "Salta al acercarse y lanza bolas de nieve." },
     { id: "seal", name: "Foca Polar", sprite: "seal1", category: "enemy", destructible: true, zone: "Nieve", desc: "Se desliza rápido y brinca en el hielo." },
     { id: "eagle", name: "Águila Ártica", sprite: "eagle1", category: "enemy", destructible: true, zone: "Nieve", desc: "Desciende en picada y lanza nieve." },
@@ -2707,8 +2722,8 @@
     space: {
       title: "Tutorial Zona 5: Espacio",
       steps: [
-        { label: "1/3 ENEMIGOS", text: "Aliens caminantes y flotantes disparan láseres. ¡Usa tu láser con X!", sprites: ["alienWalker1", "alienFloater1"] },
-        { label: "2/3 PELIGROS", text: "Rocas lunares y el rayo de OVNIs abductores NO se destruyen: ¡esquívalos!", sprites: ["spaceRock", "abductorUfo1"] },
+        { label: "1/3 ENEMIGOS", text: "Aliens y naves espaciales disparan en abanico o lanzan misiles dirigidos. ¡Usa tu láser con X!", sprites: ["alienWalker1", "alienFloater1", "alienFanShip1", "alienMissileShip1"] },
+        { label: "2/3 PELIGROS", text: "Cometas veloces con estela, rocas lunares y el rayo de OVNIs abductores: ¡esquívalos!", sprites: ["comet1", "spaceRock", "abductorUfo1"] },
         { label: "3/3 BONUS", text: "Destruye mini-naves para recoger mejoras de láser hasta Nivel 3.", sprites: ["weaponPickup", "miniUfo1", "milk"] }
       ]
     },
