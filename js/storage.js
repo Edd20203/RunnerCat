@@ -27,7 +27,8 @@
       joystickPos: {
         stick: { x: 14, y: 68 },
         claw: { x: 86, y: 68 }
-      }
+      },
+      swipeSplit: 55
     },
     selectedCat: "ginger",
     selectedLevel: "alley",
@@ -102,7 +103,11 @@
             ...(parsed && parsed.controlLayout && parsed.controlLayout.joystickPos
               ? parsed.controlLayout.joystickPos
               : {})
-          }
+          },
+          swipeSplit:
+            parsed && parsed.controlLayout && typeof parsed.controlLayout.swipeSplit === "number"
+              ? parsed.controlLayout.swipeSplit
+              : DEFAULT_DATA.controlLayout.swipeSplit
         }
       };
     } catch (_err) {
@@ -273,7 +278,7 @@
       save();
     },
     getControlMode() {
-      if (state.controlMode === "gestures" || state.controlMode === "joystick") {
+      if (state.controlMode === "gestures" || state.controlMode === "joystick" || state.controlMode === "swipe") {
         return state.controlMode;
       }
       return "buttons";
@@ -283,7 +288,7 @@
     },
     setControlMode(mode) {
       state.controlMode =
-        mode === "gestures" || mode === "joystick" ? mode : "buttons";
+        mode === "gestures" || mode === "joystick" || mode === "swipe" ? mode : "buttons";
       state.controlChosen = true;
       save();
     },

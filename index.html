@@ -139,6 +139,17 @@
           ARAÑAR</button>
       </div>
 
+      <!-- Swipe / Pure Gestures Overlay (active during gameplay/demo when controlMode === 'swipe') -->
+      <div id="swipe-controls" class="swipe-controls hidden">
+        <div id="swipe-left-zone" class="swipe-left-zone">
+          <span id="swipe-dir-indicator" class="swipe-dir-indicator hidden"></span>
+          <span class="gesture-hint">✋ DESLIZA: ⬆ Salta (x2) · ⬇ Agacha · ⬅ Lento · ➡ Dash</span>
+        </div>
+        <div id="swipe-right-zone" class="swipe-right-zone">
+          <span class="gesture-hint swipe-right-hint">👆 TAP: 🐾 ARAÑAR</span>
+        </div>
+      </div>
+
       <!-- Zone Tutorial Banner -->
       <div id="zone-demo-banner" class="demo-banner hidden">
         <span id="zone-demo-label">🎓 TUTORIAL DE ZONA</span>
@@ -440,11 +451,11 @@
           </div>
 
           <p class="control-tip-banner" style="margin-bottom: 8px;">
-            💡 <strong>Recomendado:</strong> <strong>Botones</strong> en PC · <strong>Toque + Botones</strong> o
-            <strong>Joystick</strong> en móvil.
+            💡 <strong>Recomendado:</strong> <strong>Botones</strong> en PC · <strong>Toque + Botones</strong>,
+            <strong>Joystick</strong> o <strong>Puros Gestos</strong> en móvil.
           </p>
 
-          <div class="control-modes-grid control-modes-3">
+          <div class="control-modes-grid control-modes-4">
             <button id="btn-ctrl-buttons" class="mode-choice-card ctrl-choice" type="button">
               <h3>🕹️ BOTONES</h3>
               <p>Barra inferior con botones táctiles reordenables.</p>
@@ -456,6 +467,10 @@
             <button id="btn-ctrl-joystick" class="mode-choice-card ctrl-choice" type="button">
               <h3>🕹️ JOYSTICK + ARAÑAR</h3>
               <p>Stick: arriba salta, abajo agacha, atrás alenta, adelante dash. Derecha: arañar.</p>
+            </button>
+            <button id="btn-ctrl-swipe" class="mode-choice-card ctrl-choice" type="button">
+              <h3>✋ PUROS GESTOS</h3>
+              <p>Izquierda desliza: ⬆ salta (x2), ⬇ agacha, ⬅ alenta, ➡ dash. Derecha tap: arañar.</p>
             </button>
           </div>
 

@@ -2406,22 +2406,22 @@
       if (boss.hurtTimer > 0) boss.hurtTimer = Math.max(0, boss.hurtTimer - rawDt);
 
       if (boss.state === "aerial") {
-        // Glide across the top and drop eggs
+        // Glide across the top and drop eggs ahead of the kitty
         boss.x += boss.dir * 135 * worldDt;
-        if (boss.x > WIDTH - 140) boss.dir = -1;
-        if (boss.x < 160) boss.dir = 1;
+        if (boss.x > WIDTH - 120) boss.dir = -1;
+        if (boss.x < 260) boss.dir = 1;
         boss.y = 28 + Math.sin(this.time * 3.2) * 8;
 
         boss.eggTimer -= worldDt;
         if (boss.eggTimer <= 0) {
-          boss.eggTimer = 0.78 + Math.random() * 0.55;
+          boss.eggTimer = 0.85 + Math.random() * 0.55;
           RC.Audio.eggDrop();
           this.bossEggs.push({
             x: boss.x + boss.w * 0.4,
             y: boss.y + boss.h - 10,
             w: 24,
             h: 24,
-            vx: -this.speed * 0.42,
+            vx: -this.speed * 0.22,
             vy: 130
           });
         }
@@ -2505,7 +2505,28 @@
         }
 
         if (egg.y + egg.h >= GROUND_Y) {
-          this.spawnBurst(egg.x + 12, GROUND_Y - 4, "#ffd32a", 6);
+          this.spawnBurst(egg.x + 12, GROUND_Y - 4, "#fff8ee", 6);
+          this.spawnBurst(egg.x + 12, GROUND_Y - 6, "#ffd32a", 6);
+          this.addFloatingText("🐣 ¡PÍO!", egg.x, GROUND_Y - 34, "#ffd32a", 12);
+          if (RC.Storage) RC.Storage.discoverEntry("chick");
+          this.obstacles.push({
+            type: "chick",
+            sprite: "chick1",
+            animFrames: ["chick1", "chick2"],
+            animTimer: 0,
+            x: Math.floor(Math.max(40, egg.x)),
+            y: GROUND_Y - 27,
+            w: 30,
+            h: 27,
+            vy: -240,
+            extraSpeed: 95,
+            canHop: true,
+            multiHop: true,
+            hopVel: -395,
+            hopCooldown: 0.45,
+            scratchable: true,
+            points: 45
+          });
           this.bossEggs.splice(i, 1);
           continue;
         }
@@ -3364,7 +3385,15 @@
           obs.x -= movePx + (obs.extraSpeed || 0) * worldDt;
         }
         if (obs.canHop) {
-          if (!obs.hopDone && obs.x < this.cat.x + 300 && obs.x > this.cat.x + 60) {
+          if (obs.multiHop) {
+            if (obs.y + obs.h >= GROUND_Y) {
+              obs.hopCooldown = (obs.hopCooldown || 0) - worldDt;
+              if (obs.hopCooldown <= 0 && obs.x > this.cat.x + 30 && obs.x < WIDTH - 10) {
+                obs.vy = obs.hopVel || -395;
+                obs.hopCooldown = 0.65 + Math.random() * 0.35;
+              }
+            }
+          } else if (!obs.hopDone && obs.x < this.cat.x + 300 && obs.x > this.cat.x + 60) {
             obs.hopDone = true;
             obs.vy = obs.hopVel || -380;
           }

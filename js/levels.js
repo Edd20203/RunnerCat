@@ -2524,6 +2524,7 @@
   const ENCYCLOPEDIA = [
     // Enemies
     { id: "mouse", name: "Ratón Callejero", sprite: "mouse1", category: "enemy", destructible: true, zone: "Ciudad", desc: "Corre rápido por el suelo. Destrúyelo con zarpazo." },
+    { id: "chick", name: "Pollito Revoltoso", sprite: "chick1", category: "enemy", destructible: true, zone: "Ciudad (Jefe N5)", desc: "Nace de los huevos de la Gallina Gigante, te persigue y salta para atacar." },
     { id: "bird", name: "Ave Urbana", sprite: "bird1", category: "enemy", destructible: true, zone: "Ciudad / Avión", desc: "Vuela en oleadas a distintas alturas." },
     { id: "drone", name: "Dron Vigilante", sprite: "drone1", category: "enemy", destructible: true, zone: "Ciudad / Avión", desc: "Vuela veloz haciendo zigzag suave." },
     { id: "jellyfish", name: "Medusa Eléctrica", sprite: "jellyfish1", category: "enemy", destructible: true, zone: "Mar", desc: "Flota ondulando en el agua." },

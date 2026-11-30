@@ -438,6 +438,93 @@ html, body {
   grid-template-columns: repeat(3, 1fr) !important;
 }
 
+.control-modes-4 {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+}
+
+.control-modes-4 .ctrl-choice {
+  padding: 9px 10px;
+}
+
+.control-modes-4 .ctrl-choice h3 {
+  font-size: 12px;
+}
+
+.swipe-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.swipe-left-zone,
+.swipe-right-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: auto;
+  touch-action: none;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 12px;
+  transition: background 0.08s ease;
+}
+
+.swipe-left-zone {
+  left: 0;
+  width: 55%;
+  border-right: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.swipe-right-zone {
+  left: 55%;
+  right: 0;
+  justify-content: flex-end;
+}
+
+.swipe-left-zone.active {
+  background: rgba(72, 219, 251, 0.05);
+}
+
+.swipe-right-zone.active {
+  background: rgba(255, 107, 129, 0.09);
+}
+
+.swipe-dir-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 12px;
+  background: rgba(18, 20, 34, 0.56);
+  border: 2px solid rgba(72, 219, 251, 0.68);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 900;
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ctrl-split-handle {
+  position: absolute;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  padding: 8px 10px;
+  background: rgba(72, 219, 251, 0.28);
+  border: 2px solid var(--accent-cyan);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: 6px;
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 12;
+  user-select: none;
+}
+
 .joystick-controls {
   position: absolute;
   inset: 0;
@@ -450,22 +537,28 @@ html, body {
   width: 92px;
   height: 92px;
   border-radius: 50%;
-  background: rgba(18, 20, 34, 0.48);
-  border: 2px solid rgba(72, 219, 251, 0.7);
+  background: rgba(18, 20, 34, 0.16);
+  border: 2px solid rgba(72, 219, 251, 0.38);
   pointer-events: auto;
   touch-action: none;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 0.45;
+  transition: opacity 0.12s ease;
+}
+
+.joystick-base:active {
+  opacity: 0.78;
 }
 
 .joystick-knob {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(72, 219, 251, 0.85);
-  border: 2px solid #ffffff;
+  background: rgba(72, 219, 251, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.58);
   pointer-events: none;
 }
 
@@ -473,6 +566,13 @@ html, body {
   position: absolute;
   pointer-events: auto;
   transform: translate(-50%, -50%);
+  opacity: 0.44;
+  transition: opacity 0.12s ease, transform 0.08s ease;
+}
+
+.joystick-fire-btn:active,
+.joystick-fire-btn.active {
+  opacity: 0.82;
 }
 
 .gesture-btn-draggable {
@@ -784,9 +884,6 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
-  opacity: 0.6;
-  border-style: dashed;
-}
 
 .ency-card canvas {
   width: 32px;
@@ -819,16 +916,13 @@ html, body {
 }
 
 @media (max-width: 720px) {
-  .control-modes-3 {
+  .control-modes-3,
+  .control-modes-4 {
     grid-template-columns: 1fr !important;
   }
   .ency-grid {
     grid-template-columns: 1fr !important;
   }
-}
-  background: #1c3e2b !important;
-  border-color: var(--accent-green) !important;
-  color: var(--accent-green) !important;
 }
 
 .pwa-update-toast {
@@ -1386,14 +1480,17 @@ kbd {
   font-weight: 900;
   padding: 7px 10px;
   border: 2px solid var(--border-bright);
-  background: var(--bg-panel);
+  background: rgba(31, 34, 53, 0.65);
   color: #fff;
   cursor: pointer;
   touch-action: none;
+  opacity: 0.76;
+  transition: opacity 0.1s ease, transform 0.08s ease;
 }
 
 .touch-btn:active,
 .touch-btn.active {
+  opacity: 1;
   transform: translateY(1px);
   filter: brightness(1.25);
 }
@@ -1826,8 +1923,8 @@ kbd {
 .gesture-hint {
   font-size: 9px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.65);
-  background: rgba(18, 20, 34, 0.35);
+  color: rgba(255, 255, 255, 0.48);
+  background: rgba(18, 20, 34, 0.22);
   padding: 4px 6px;
   border-radius: 3px;
   line-height: 1.35;
@@ -1849,23 +1946,31 @@ kbd {
   font-weight: 900;
   cursor: pointer;
   touch-action: none;
-  border: 2px solid #fff;
+  border: 2px solid rgba(255, 255, 255, 0.68);
   color: #fff;
+  opacity: 0.64;
+  transition: opacity 0.12s ease, transform 0.08s ease;
+}
+
+.gesture-btn.ctrl-drag-item,
+.joystick-base.ctrl-drag-item {
+  opacity: 0.85;
 }
 
 .gesture-fire-btn {
   width: 74px;
   height: 74px;
   border-radius: 50%;
-  background: rgba(255, 107, 129, 0.55);
-  border-color: var(--accent-pink);
+  background: rgba(255, 107, 129, 0.28);
+  border-color: rgba(255, 107, 129, 0.65);
   font-size: 11px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .gesture-fire-btn:active,
 .gesture-fire-btn.active {
-  background: rgba(255, 107, 129, 0.88);
+  opacity: 0.88;
+  background: rgba(255, 107, 129, 0.62);
   transform: scale(0.95);
 }
 
@@ -1877,19 +1982,20 @@ kbd {
 }
 
 .gesture-slow-btn {
-  background: rgba(72, 219, 251, 0.34);
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
+  background: rgba(72, 219, 251, 0.2);
+  border-color: rgba(72, 219, 251, 0.65);
+  color: rgba(72, 219, 251, 0.92);
 }
 
 .gesture-duck-btn {
-  background: rgba(255, 159, 67, 0.38);
-  border-color: var(--accent-orange);
-  color: #ffe2bd;
+  background: rgba(255, 159, 67, 0.22);
+  border-color: rgba(255, 159, 67, 0.68);
+  color: rgba(255, 226, 189, 0.92);
 }
 
 .gesture-slow-btn.active,
 .gesture-duck-btn.active {
+  opacity: 0.92;
   filter: brightness(1.3);
   transform: translateY(1px);
 }

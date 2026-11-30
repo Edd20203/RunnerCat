@@ -632,6 +632,34 @@
         "...DDDDD.."
       ]
     },
+    chick1: {
+      palette: { D: "#5c3c00", Y: "#ffd32a", L: "#fff200", O: "#ff7f50", E: "#1e272e" },
+      matrix: [
+        "....DD....",
+        "...DYYD...",
+        ".ODYYYYD..",
+        "..DEYYYYD.",
+        "..DYYLLYYD",
+        "..DYYYYYYD",
+        "...DDDDDD.",
+        "....O..O..",
+        "...OO..OO."
+      ]
+    },
+    chick2: {
+      palette: { D: "#5c3c00", Y: "#ffd32a", L: "#fff200", O: "#ff7f50", E: "#1e272e" },
+      matrix: [
+        "....DD....",
+        "...DYYD...",
+        ".ODYYYYD..",
+        "..DEYYYYD.",
+        "..DYLLLLYD",
+        "..DYYYYYYD",
+        "...DDDDDD.",
+        "...O....O.",
+        "..OO....OO"
+      ]
+    },
     chicken1: {
       palette: { D: "#2f1b14", W: "#ffffff", S: "#dfe4ea", R: "#ff4757", Y: "#ffa502", E: "#1e272e" },
       matrix: [

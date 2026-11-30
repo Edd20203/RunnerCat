@@ -78,6 +78,7 @@
     const btnCtrlButtons = document.getElementById("btn-ctrl-buttons");
     const btnCtrlGestures = document.getElementById("btn-ctrl-gestures");
     const btnCtrlJoystick = document.getElementById("btn-ctrl-joystick");
+    const btnCtrlSwipe = document.getElementById("btn-ctrl-swipe");
     const btnOpenCtrlCustom = document.getElementById("btn-open-ctrl-custom");
     const btnStartDemo = document.getElementById("btn-start-demo");
     const btnSaveControls = document.getElementById("btn-save-controls");
@@ -148,6 +149,10 @@
     const joystickBase = document.getElementById("joystick-base");
     const joystickKnob = document.getElementById("joystick-knob");
     const joystickFireBtn = document.getElementById("joystick-fire-btn");
+    const swipeControls = document.getElementById("swipe-controls");
+    const swipeLeftZone = document.getElementById("swipe-left-zone");
+    const swipeRightZone = document.getElementById("swipe-right-zone");
+    const swipeDirIndicator = document.getElementById("swipe-dir-indicator");
 
     let activeCategory = "story"; // "story" | "endless"
     let returnScreen = "title"; // "title" | "mode"
@@ -453,6 +458,9 @@
           joystickFireBtn.style.top = `${jp.claw.y}%`;
         }
       }
+      const swipeSplit = Math.max(35, Math.min(70, Number(layout.swipeSplit) || 55));
+      if (swipeLeftZone) swipeLeftZone.style.width = `${swipeSplit}%`;
+      if (swipeRightZone) swipeRightZone.style.left = `${swipeSplit}%`;
     }
 
     function applyControlModeUI(playing) {
@@ -461,6 +469,9 @@
       gestureControls.classList.toggle("hidden", !(playing && mode === "gestures"));
       if (joystickControls) {
         joystickControls.classList.toggle("hidden", !(playing && mode === "joystick"));
+      }
+      if (swipeControls) {
+        swipeControls.classList.toggle("hidden", !(playing && mode === "swipe"));
       }
       touchControlsBar.classList.toggle("hidden", playing && mode !== "buttons");
     }
@@ -474,6 +485,8 @@
           ? "Toque+Botones"
           : ctrl === "joystick"
           ? "Joystick"
+          : ctrl === "swipe"
+          ? "Puros Gestos"
           : "Botones";
       lblCurCat.textContent = skin.name;
       lblCurCtrl.textContent = ctrlLabel;
@@ -484,6 +497,7 @@
       btnCtrlButtons.classList.toggle("selected", ctrl === "buttons");
       btnCtrlGestures.classList.toggle("selected", ctrl === "gestures");
       if (btnCtrlJoystick) btnCtrlJoystick.classList.toggle("selected", ctrl === "joystick");
+      if (btnCtrlSwipe) btnCtrlSwipe.classList.toggle("selected", ctrl === "swipe");
     }
 
     function renderCatsModal() {
@@ -1034,6 +1048,14 @@
       });
     }
 
+    if (btnCtrlSwipe) {
+      btnCtrlSwipe.addEventListener("click", () => {
+        RC.Audio.uiClick();
+        RC.Storage.setControlMode("swipe");
+        refreshModeBadges();
+      });
+    }
+
     // ---- Control Customizer (1:1 Game Screen Clone) ----
     const ctrlOrderPanel = document.getElementById("ctrl-order-panel");
     const ctrlOrderList = document.getElementById("ctrl-order-list");
@@ -1175,6 +1197,8 @@
             ? "⚙ ORDEN DE BOTONES INFERIORES"
             : mode === "gestures"
             ? "⚙ ARRASTRA LOS BOTONES A TU POSICIÓN IDEAL"
+            : mode === "swipe"
+            ? "⚙ AJUSTA EL LÍMITE ENTRE GESTOS (IZQ) Y ARAÑAR (DER)"
             : "⚙ ARRASTRA EL JOYSTICK Y BOTÓN DE ARAÑAR";
       }
 
@@ -1234,6 +1258,46 @@
           attachDragBehavior(el, "gesturePos", b.id);
           ctrlDragStage.appendChild(el);
         });
+      } else if (mode === "swipe") {
+        const split = Math.max(35, Math.min(70, Number(layout.swipeSplit) || 55));
+        ctrlDragStage.innerHTML = `
+          <div class="swipe-left-zone" style="width:${split}%;pointer-events:none;">
+            <span class="gesture-hint">✋ DESLIZA: ⬆ Salta (x2) · ⬇ Agacha · ⬅ Lento · ➡ Dash</span>
+          </div>
+          <div class="swipe-right-zone" style="left:${split}%;pointer-events:none;">
+            <span class="gesture-hint">👆 TAP: 🐾 ARAÑAR</span>
+          </div>
+        `;
+        const splitHandle = document.createElement("div");
+        splitHandle.className = "ctrl-split-handle";
+        splitHandle.textContent = "◀ DIVIDIR ▶";
+        splitHandle.style.left = `${split}%`;
+        let draggingSplit = false;
+        splitHandle.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          draggingSplit = true;
+          if (splitHandle.setPointerCapture) {
+            try {
+              splitHandle.setPointerCapture(e.pointerId);
+            } catch (_err) {}
+          }
+        });
+        splitHandle.addEventListener("pointermove", (e) => {
+          if (!draggingSplit) return;
+          const rect = ctrlDragStage.getBoundingClientRect();
+          const px = Math.max(35, Math.min(70, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+          splitHandle.style.left = `${px}%`;
+          const lz = ctrlDragStage.querySelector(".swipe-left-zone");
+          const rz = ctrlDragStage.querySelector(".swipe-right-zone");
+          if (lz) lz.style.width = `${px}%`;
+          if (rz) rz.style.left = `${px}%`;
+          RC.Storage.setControlLayout({ swipeSplit: px });
+        });
+        const stopSplit = () => { draggingSplit = false; };
+        splitHandle.addEventListener("pointerup", stopSplit);
+        splitHandle.addEventListener("pointercancel", stopSplit);
+        ctrlDragStage.appendChild(splitHandle);
       } else {
         ctrlDragStage.innerHTML = "";
 
@@ -2143,10 +2207,174 @@
       );
     }
 
-    // Canvas quick click/tap to jump during play (disabled when using gesture overlay)
+    // ---- Pure Swipe Gestures Controls (Left Swipe: Up=Jump/x2, Down=Duck, Back=Slow, Fwd=Dash | Right Tap=Claw) ----
+    if (swipeLeftZone && swipeRightZone) {
+      let swipePointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let peakY = 0;
+      let lowY = 0;
+      let triggeredUp = false;
+      let rearmUp = false;
+      let gestureDir = null;
+      let flickHoldTimer = null;
+      let dirBadgeTimer = null;
+
+      const showSwipeBadge = (label) => {
+        if (!swipeDirIndicator) return;
+        swipeDirIndicator.textContent = label;
+        swipeDirIndicator.classList.remove("hidden");
+        if (dirBadgeTimer) clearTimeout(dirBadgeTimer);
+        dirBadgeTimer = setTimeout(() => {
+          swipeDirIndicator.classList.add("hidden");
+        }, 360);
+      };
+
+      const clearFlickHold = () => {
+        if (flickHoldTimer) {
+          clearTimeout(flickHoldTimer);
+          flickHoldTimer = null;
+        }
+        game.setDuck(false);
+        game.setSlow(false);
+      };
+
+      swipeLeftZone.addEventListener("pointerdown", (e) => {
+        if (game.mode !== "playing") return;
+        e.preventDefault();
+        clearFlickHold();
+        swipePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        peakY = e.clientY;
+        lowY = e.clientY;
+        triggeredUp = false;
+        rearmUp = false;
+        gestureDir = null;
+        swipeLeftZone.classList.add("active");
+        if (swipeLeftZone.setPointerCapture) {
+          try {
+            swipeLeftZone.setPointerCapture(e.pointerId);
+          } catch (_err) {}
+        }
+      });
+
+      swipeLeftZone.addEventListener("pointermove", (e) => {
+        if (swipePointerId !== e.pointerId || game.mode !== "playing") return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const thresh = 20;
+
+        // Support two consecutive upward swipes even within a single continuous hold
+        if (triggeredUp) {
+          if (e.clientY < peakY && !rearmUp) {
+            peakY = e.clientY;
+          } else if (e.clientY - peakY >= 18) {
+            rearmUp = true;
+            lowY = Math.max(lowY, e.clientY);
+          }
+          if (rearmUp && lowY - e.clientY >= thresh) {
+            rearmUp = false;
+            peakY = e.clientY;
+            lowY = e.clientY;
+            game.setUp(true);
+            game.pressJump();
+            showSwipeBadge("⬆⬆ DOBLE SALTO");
+            return;
+          }
+        }
+
+        if (Math.abs(dx) < thresh && Math.abs(dy) < thresh) return;
+
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          if (dy <= -thresh && gestureDir !== "up") {
+            clearFlickHold();
+            gestureDir = "up";
+            triggeredUp = true;
+            peakY = e.clientY;
+            lowY = e.clientY;
+            rearmUp = false;
+            game.setUp(true);
+            const prevJumps = game.cat ? game.cat.jumpsUsed : 0;
+            game.pressJump();
+            showSwipeBadge(prevJumps >= 1 ? "⬆⬆ DOBLE SALTO" : "⬆ SALTAR");
+          } else if (dy >= thresh && gestureDir !== "down") {
+            clearFlickHold();
+            gestureDir = "down";
+            triggeredUp = false;
+            game.setUp(false);
+            game.setDuck(true);
+            const m = game.level && game.level.mode;
+            const aerialOrSwim = game.isPlaneMode(m) || game.isSwimMode(m) || game.isBatMode(m);
+            showSwipeBadge(aerialOrSwim ? "⬇ BAJAR" : "⬇ AGACHAR");
+          }
+        } else {
+          if (dx <= -thresh && gestureDir !== "left") {
+            clearFlickHold();
+            gestureDir = "left";
+            triggeredUp = false;
+            game.setUp(false);
+            game.setSlow(true);
+            showSwipeBadge("⏱ LENTO");
+          } else if (dx >= thresh && gestureDir !== "right") {
+            clearFlickHold();
+            gestureDir = "right";
+            triggeredUp = false;
+            game.setUp(false);
+            const m = game.level && game.level.mode;
+            if (!game.isPlaneMode(m) && !game.isSwimMode(m)) {
+              game.pressDash();
+              showSwipeBadge("💨 DASH");
+            }
+          }
+        }
+      });
+
+      const endSwipeLeft = (e) => {
+        if (swipePointerId !== e.pointerId) return;
+        swipePointerId = null;
+        swipeLeftZone.classList.remove("active");
+        game.setUp(false);
+        const m = game.level && game.level.mode;
+        const aerialOrSwim = game.isPlaneMode(m) || game.isSwimMode(m) || game.isBatMode(m);
+        if (gestureDir === "down") {
+          if (aerialOrSwim) {
+            game.setDuck(false);
+          } else {
+            flickHoldTimer = setTimeout(() => {
+              game.setDuck(false);
+              flickHoldTimer = null;
+            }, 340);
+          }
+        } else if (gestureDir === "left") {
+          flickHoldTimer = setTimeout(() => {
+            game.setSlow(false);
+            flickHoldTimer = null;
+          }, 420);
+        }
+        gestureDir = null;
+        triggeredUp = false;
+        rearmUp = false;
+      };
+      swipeLeftZone.addEventListener("pointerup", endSwipeLeft);
+      swipeLeftZone.addEventListener("pointercancel", endSwipeLeft);
+
+      bindHoldButton(
+        swipeRightZone,
+        () => {
+          if (game.mode !== "playing") return;
+          game.setFire(true);
+          game.pressClaw();
+        },
+        () => game.setFire(false)
+      );
+    }
+
+    // Canvas quick click/tap to jump during play (disabled when using gesture/swipe overlay)
     canvas.addEventListener("pointerdown", (e) => {
       if (game.mode !== "playing") return;
-      if (RC.Storage.getControlMode() === "gestures") return;
+      const cm = RC.Storage.getControlMode();
+      if (cm === "gestures" || cm === "swipe") return;
       if (e.button === 2) {
         game.pressClaw();
       } else {
@@ -2154,7 +2382,8 @@
       }
     });
     canvas.addEventListener("pointerup", () => {
-      if (game.mode === "playing" && RC.Storage.getControlMode() !== "gestures") {
+      const cm = RC.Storage.getControlMode();
+      if (game.mode === "playing" && cm !== "gestures" && cm !== "swipe") {
         game.releaseJump();
       }
     });
