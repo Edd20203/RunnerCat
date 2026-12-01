@@ -634,8 +634,7 @@
       }
 
       if (this.isPlaneMode(lvlMode)) {
-        // Space/Click fires in plane mode, ArrowUp/W sets upHeld via setUp()
-        this.firePlaneBullet();
+        this.keys.upHeld = true;
         return;
       }
 
@@ -650,7 +649,10 @@
         this.keys.upHeld = false;
         return;
       }
-      if (this.isPlaneMode(lvlMode)) return;
+      if (this.isPlaneMode(lvlMode)) {
+        this.keys.upHeld = false;
+        return;
+      }
 
       if (this.mode === "playing" && !this.isSpaceMode(lvlMode) && this.cat.vy < -260) {
         this.cat.vy *= 0.58;
@@ -1043,7 +1045,7 @@
       this.updateCat(rawDt, worldDt);
 
       // ---- Plane / Space Auto-fire if held ----
-      if (this.isPlaneMode(this.level.mode) && (this.keys.fireHeld || this.keys.jumpHeld)) {
+      if (this.isPlaneMode(this.level.mode) && this.keys.fireHeld) {
         this.firePlaneBullet();
       } else if (this.isSpaceMode(this.level.mode) && this.keys.fireHeld) {
         this.fireSpaceLaser();

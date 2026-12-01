@@ -68,19 +68,19 @@
             <div class="hud-lives" id="hud-lives" title="Vidas restantes">♥♥♥</div>
           </div>
           <div class="meters">
-            <div class="meter-row" title="Mantén SHIFT o ← para ralentizar el tiempo">
+            <div class="meter-row" title="Mantén SHIFT, A o ← para ralentizar el tiempo">
               <span class="meter-label">⏱ LENTO</span>
               <div class="meter-track">
                 <div id="meter-slow" class="meter-fill meter-slow" style="width: 100%"></div>
               </div>
             </div>
-            <div class="meter-row" title="Presiona X, J o D para arañar enemigos">
+            <div class="meter-row" title="Presiona ESPACIO, X o J para arañar / atacar / disparar">
               <span class="meter-label">🐾 ZARPA</span>
               <div class="meter-track">
                 <div id="meter-claw" class="meter-fill meter-claw" style="width: 100%"></div>
               </div>
             </div>
-            <div id="meter-dash-row" class="meter-row" title="Presiona C, →, Dash o adelante en Joystick/Gestos">
+            <div id="meter-dash-row" class="meter-row" title="Presiona D, C, →, Dash o adelante en Joystick/Gestos">
               <span class="meter-label">💨 DASH</span>
               <div class="meter-track">
                 <div id="meter-dash" class="meter-fill meter-dash" style="width: 100%"></div>
@@ -583,26 +583,23 @@
           <h2>🎮 CONTROLES Y PODERES</h2>
           <div class="controls-grid">
             <div class="control-item">
-              <kbd>ESPACIO</kbd> / <kbd>↑</kbd> / <kbd>W</kbd>
-              <span>Saltar (x2) en N1-N4, <strong>Nadar arriba</strong> (N5-N8) o <strong>Subir / Disparar</strong>
-                (N9-N12)</span>
+              <kbd>W</kbd> / <kbd>↑</kbd>
+              <span>Saltar (x2), <strong>Nadar arriba</strong> (Mar) o <strong>Subir avión</strong> (Avión)</span>
             </div>
             <div class="control-item">
-              <kbd>↓</kbd> / <kbd>S</kbd>
-              <span><strong>Agacharse</strong> (N1-N4), <strong>Sumergirse</strong> (N5-N8) o <strong>Bajar
-                  avión</strong> (N9-N12)</span>
+              <kbd>S</kbd> / <kbd>↓</kbd>
+              <span><strong>Agacharse</strong>, <strong>Sumergirse</strong> (Mar) o <strong>Bajar avión</strong> (Avión)</span>
             </div>
             <div class="control-item">
-              <kbd>X</kbd> / <kbd>J</kbd> / <kbd>D</kbd>
-              <span><strong>Zarpazo / Lanzar Minas (N5-N8) / Disparar y Misiles (N9-N12) / Golpear Jefe
-                  (N4)</strong></span>
+              <kbd>ESPACIO</kbd> / <kbd>X</kbd> / <kbd>J</kbd>
+              <span><strong>Atacar siempre:</strong> Zarpazo, cortar algas/muros, lanzar minas, disparar en Avión y Espacio o golpear Jefes</span>
             </div>
             <div class="control-item">
-              <kbd>C</kbd> / <kbd>→</kbd>
-              <span><strong>Dash / Impulso rápido</strong> (en niveles terrestres, cielo espacial, nieve y selva)</span>
+              <kbd>D</kbd> / <kbd>→</kbd> / <kbd>C</kbd>
+              <span><strong>Dash / Impulso rápido</strong> (en niveles terrestres, espacio, nieve y selva)</span>
             </div>
             <div class="control-item">
-              <kbd>SHIFT</kbd> / <kbd>←</kbd> / <kbd>A</kbd>
+              <kbd>A</kbd> / <kbd>←</kbd> / <kbd>SHIFT</kbd>
               <span><strong>Ralentizar velocidad</strong> (mantener): activa cámara lenta consumiendo energía</span>
             </div>
             <div class="control-item">
@@ -747,11 +744,11 @@
     <!-- Bottom Control Strip & Touch Controls -->
     <footer class="bottom-bar" id="bottom-bar">
       <div class="desktop-hints">
-        <span><kbd>ESPACIO</kbd>/<kbd>↑</kbd> Saltar (x2)</span>
-        <span><kbd>↓</kbd> Agacharse</span>
-        <span><kbd>X</kbd>/<kbd>J</kbd> Arañar</span>
-        <span><kbd>C</kbd>/<kbd>→</kbd> Dash</span>
-        <span><kbd>SHIFT</kbd>/<kbd>←</kbd> Ralentizar</span>
+        <span><kbd>W</kbd>/<kbd>↑</kbd> Saltar (x2) / Subir</span>
+        <span><kbd>S</kbd>/<kbd>↓</kbd> Agachar / Bajar</span>
+        <span><kbd>A</kbd>/<kbd>←</kbd>/<kbd>SHIFT</kbd> Ralentizar</span>
+        <span><kbd>D</kbd>/<kbd>→</kbd>/<kbd>C</kbd> Dash</span>
+        <span><kbd>ESPACIO</kbd>/<kbd>X</kbd>/<kbd>J</kbd> Atacar</span>
         <span><kbd>P</kbd> Pausa</span>
       </div>
       <div class="touch-controls" id="touch-controls">

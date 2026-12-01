@@ -2052,14 +2052,12 @@
 
       if (game.mode !== "playing") return;
 
-      // Jump / Double Jump / Swim Up / Plane Up-Fire
+      // Jump / Double Jump / Swim Up / Plane Up (WASD + Arrows = movement)
       if (code === "ArrowUp" || code === "KeyW") {
         game.setUp(true);
-        if (!e.repeat && game.level.mode !== "plane") {
+        if (!e.repeat) {
           game.pressJump();
         }
-      } else if (code === "Space" && !e.repeat) {
-        game.pressJump();
       }
 
       // Duck / Dive / Plane Down
@@ -2067,20 +2065,20 @@
         game.setDuck(true);
       }
 
-      // Claw Slash / Special Wall Break / Plane Shoot
-      if (code === "KeyX" || code === "KeyJ" || code === "KeyD") {
+      // Attack / Claw Slash / Wall Break / Plane & Space Fire (Space, X, J in ALL modes)
+      if (code === "Space" || code === "KeyX" || code === "KeyJ") {
         game.setFire(true);
         if (!e.repeat) {
           game.pressClaw();
         }
       }
 
-      // Dash (C or Right Arrow)
-      if ((code === "KeyC" || code === "ArrowRight") && !e.repeat) {
+      // Dash (D, C or Right Arrow)
+      if ((code === "KeyD" || code === "KeyC" || code === "ArrowRight") && !e.repeat) {
         game.pressDash();
       }
 
-      // Slow-Motion (Hold)
+      // Slow-Motion (Hold: Shift, A or Left Arrow)
       if (code === "ShiftLeft" || code === "ShiftRight" || code === "ArrowLeft" || code === "KeyA") {
         game.setSlow(true);
       }
@@ -2092,13 +2090,10 @@
         game.setUp(false);
         game.releaseJump();
       }
-      if (code === "Space") {
-        game.releaseJump();
-      }
       if (code === "ArrowDown" || code === "KeyS") {
         game.setDuck(false);
       }
-      if (code === "KeyX" || code === "KeyJ" || code === "KeyD") {
+      if (code === "Space" || code === "KeyX" || code === "KeyJ") {
         game.setFire(false);
       }
       if (code === "ShiftLeft" || code === "ShiftRight" || code === "ArrowLeft" || code === "KeyA") {
@@ -2109,6 +2104,7 @@
     // Auto-pause if browser tab loses focus during gameplay
     window.addEventListener("blur", () => {
       game.setUp(false);
+      game.releaseJump();
       game.setDuck(false);
       game.setSlow(false);
       game.setFire(false);
@@ -2159,13 +2155,14 @@
       touchDash.addEventListener("pointerleave", () => touchDash.classList.remove("active"));
       touchDash.addEventListener("pointercancel", () => touchDash.classList.remove("active"));
     }
-    touchClaw.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      touchClaw.classList.add("active");
-      game.pressClaw();
-    });
-    touchClaw.addEventListener("pointerup", () => touchClaw.classList.remove("active"));
-    touchClaw.addEventListener("pointerleave", () => touchClaw.classList.remove("active"));
+    bindHoldButton(
+      touchClaw,
+      () => {
+        game.setFire(true);
+        game.pressClaw();
+      },
+      () => game.setFire(false)
+    );
 
     // ---- Gesture / Zone Controls (Left Tap = Jump / Double Tap = Double Jump, Right = Claw, Duck, Slow) ----
     gestureLeftZone.addEventListener("pointerdown", (e) => {
