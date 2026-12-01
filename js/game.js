@@ -275,7 +275,9 @@
       this.powerupTimer = 7.0;
       this.movingCrateTimer = 7.0 + Math.random() * 4.5;
       this.zoneHazardTimer = 5.5 + Math.random() * 3.5;
+      this.mudZoneTimer = 2.2 + Math.random() * 1.6;
       this.pits = [];
+      this.mudZones = [];
       this.vines = [];
       this.branches = [];
       this.hazardEvent = null;
@@ -813,14 +815,26 @@
       const canGroundJump = cat.onGround || cat.coyoteTimer > 0;
 
       if (canGroundJump) {
-        cat.vy = isSpace ? SPACE_JUMP_VEL : JUMP_VEL;
+        const inMud =
+          !this.findBranchUnderCat(cat) &&
+          cat.y + cat.h >= GROUND_Y - 6 &&
+          this.isOnMud(cat.x + cat.w * 0.5);
+        cat.vy = isSpace ? SPACE_JUMP_VEL : inMud ? Math.round(JUMP_VEL * 0.62) : JUMP_VEL;
         cat.onGround = false;
         cat.coyoteTimer = 0;
         cat.jumpBufferTimer = 0;
         cat.jumpsUsed = 1;
         cat.ducking = false;
         RC.Audio.jump();
-        this.spawnDust(cat.x + 18, GROUND_Y - 2, 7, isSpace ? "#70a1ff" : "#d9ccb4");
+        this.spawnDust(
+          cat.x + 18,
+          GROUND_Y - 2,
+          inMud ? 10 : 7,
+          inMud ? "#6d4c3d" : isSpace ? "#70a1ff" : "#d9ccb4"
+        );
+        if (inMud) {
+          this.addFloatingText("¡LODO!", cat.x + 6, cat.y - 8, "#a1887f", 11);
+        }
         return true;
       }
 
@@ -1126,6 +1140,14 @@
             const hScale = RC.Storage && RC.Storage.isInsanityMode() ? 0.72 : 1.0;
             this.zoneHazardTimer = (6.5 + Math.random() * 4.5) * hScale;
           }
+
+          if (this.isJungleMode(this.level.mode)) {
+            this.mudZoneTimer -= worldDt;
+            if (this.mudZoneTimer <= 0) {
+              this.spawnMudZone();
+              this.mudZoneTimer = 2.8 + Math.random() * 2.4;
+            }
+          }
         }
       }
 
@@ -1161,8 +1183,9 @@
       if (this.mode !== "playing") return;
       if (this.lightningTimer > 0) this.lightningTimer = Math.max(0, this.lightningTimer - rawDt);
 
-      // ---- Update Pits, Vines, Branches & Obstacles & Collisions ----
+      // ---- Update Pits, Mud, Vines, Branches & Obstacles & Collisions ----
       this.updatePits(movePx);
+      this.updateMudZones(movePx);
       this.updateVines(movePx);
       this.updateBranches(movePx);
       if (this.mode !== "playing") return;
@@ -1342,10 +1365,28 @@
               cat.vy = 0;
               cat.onGround = true;
               cat.jumpsUsed = 0;
-              this.spawnDust(cat.x + 20, GROUND_Y - 2, 5, "#d9ccb4");
+              const landedMud = this.isOnMud(cat.x + cat.w * 0.5);
+              this.spawnDust(cat.x + 20, GROUND_Y - 2, landedMud ? 8 : 5, landedMud ? "#6d4c3d" : "#d9ccb4");
             }
           }
         }
+      }
+
+      if (
+        cat.onGround &&
+        cat.y + cat.h >= GROUND_Y - 6 &&
+        this.isOnMud(cat.x + cat.w * 0.5) &&
+        Math.random() < Math.min(0.65, worldDt * 18)
+      ) {
+        this.spawnParticle(
+          cat.x + 12 + Math.random() * 18,
+          GROUND_Y - 2,
+          -60 - Math.random() * 70,
+          -45 - Math.random() * 65,
+          Math.random() < 0.5 ? "#6d4c3d" : "#8d6e63",
+          3 + Math.floor(Math.random() * 2),
+          0.22 + Math.random() * 0.14
+        );
       }
 
       cat.runAnimTimer += worldDt * (this.speed / 34);
@@ -2196,6 +2237,14 @@
       return null;
     }
 
+    isOnMud(cx) {
+      for (let i = 0; i < this.mudZones.length; i++) {
+        const m = this.mudZones[i];
+        if (cx >= m.x + 6 && cx <= m.x + m.w - 6) return m;
+      }
+      return null;
+    }
+
     findBranchUnderCat(cat) {
       const cx = cat.x + cat.w * 0.5;
       for (let i = 0; i < this.branches.length; i++) {
@@ -2266,6 +2315,23 @@
       }
     }
 
+    updateMudZones(movePx) {
+      for (let i = this.mudZones.length - 1; i >= 0; i--) {
+        this.mudZones[i].x -= movePx;
+        if (this.mudZones[i].x + this.mudZones[i].w < -60) {
+          this.mudZones.splice(i, 1);
+        }
+      }
+    }
+
+    spawnMudZone() {
+      const mw = 140 + Math.floor(Math.random() * 85);
+      const mx = WIDTH + 40;
+      const overlapsSwamp = this.pits.some((p) => mx < p.x + p.w + 48 && mx + mw + 48 > p.x);
+      if (overlapsSwamp) return;
+      this.mudZones.push({ x: mx, w: mw, seed: Math.random() * 10 });
+    }
+
     spawnMovingCrate() {
       if (RC.Storage) RC.Storage.discoverEntry("movingCrate");
       const laneY = 54 + Math.random() * (GROUND_Y - 115);
@@ -2298,6 +2364,7 @@
       } else if (this.isJungleMode(lvlMode)) {
         // Swamp + hanging vine + elevated branching platform!
         const sw = 92 + Math.floor(Math.random() * 18);
+        this.mudZones = this.mudZones.filter((m) => m.x + m.w + 32 < x || m.x - 32 > x + sw);
         this.pits.push({ x, w: sw, kind: "swamp" });
         this.vines.push({ x: x + Math.floor(sw * 0.35), y: 12, w: 22, h: 175 });
         const by = Math.random() < 0.5 ? GROUND_Y - 96 : GROUND_Y - 144;
@@ -4383,6 +4450,22 @@
           ctx.fillRect(px, GROUND_Y, 4, 6);
           ctx.fillRect(px + p.w - 4, GROUND_Y, 4, 6);
         }
+      });
+
+      // Jungle Mud Patches (Sticky Floor Zones)
+      this.mudZones.forEach((m) => {
+        const mx = Math.floor(m.x);
+        ctx.fillStyle = "#4e342e";
+        ctx.fillRect(mx, GROUND_Y - 1, m.w, 11);
+        ctx.fillStyle = "#6d4c3d";
+        ctx.fillRect(mx + 4, GROUND_Y - 3, m.w - 8, 5);
+        ctx.fillStyle = "#8d6e63";
+        for (let ox = 10; ox < m.w - 18; ox += 26) {
+          const wave = Math.round(Math.sin(this.time * 4 + (m.seed || 0) + ox * 0.1) * 1.5);
+          ctx.fillRect(mx + ox, GROUND_Y - 3 + wave, 12, 3);
+        }
+        ctx.fillStyle = "#3e2723";
+        ctx.fillRect(mx, GROUND_Y + 8, m.w, 3);
       });
 
       // Hanging Jungle Vines

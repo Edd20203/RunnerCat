@@ -2739,7 +2739,7 @@
       title: "Tutorial Zona 7: Selva Perdida",
       steps: [
         { label: "1/3 ENEMIGOS", text: "Jaguares, serpientes, monos en árboles, abejas veloces y cocodrilos en charcos.", sprites: ["jaguar1", "jungleSnake1", "monkey1", "bee1", "croc1"] },
-        { label: "2/3 RUTAS Y PANTANOS", text: "Sube por ramas elevadas o agárrate de lianas para no caer al pantano. Ruinas son sólidas.", sprites: ["ruins", "toucan1", "jungleBug1"] },
+        { label: "2/3 RUTAS, LODO Y PANTANOS", text: "Sube por ramas o lianas para evitar el pantano. En el lodo tu primer salto es más bajo (el 2.º en el aire no se afecta).", sprites: ["ruins", "toucan1", "jungleBug1"] },
         { label: "3/3 BONUS", text: "Recoge bolas de lodo contra la Serpiente y corazones de cajas móviles.", sprites: ["mudBall", "heart", "shield"] }
       ]
     }
